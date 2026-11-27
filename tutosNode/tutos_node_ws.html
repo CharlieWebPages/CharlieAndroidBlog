@@ -1,0 +1,179 @@
+
+<div class="titulo2">
+	WS con Node.js   Este tutorial no tiene repositorio.
+</div>
+<div class="tutos_contenido">
+	Este tutorial se basa en el tutorial anterior de holamundo con nodejs, comenzaremos con el código escrito anteriormente, En esta ocación 
+	crearemos un WS que regresará un simple json por medio de una petición tipo GET: <br>
+	Para esto necesitamos un módulo, simple que exportará nuestro json: BodyParser, se instala con: <codigo>user$ npm install body-parser --save </codigo>
+	<br>
+	Ya que lo tenemos instalado, procedemos a modificar nuestro archivo expresstest.js: <br>
+<span class="label label-info">expresstest.js</span>
+<pre>
+var express = require('express');
+var path = require('path');
+
+//agregaremos el modulo body-parser
+var bodyParser = require('body-parser'); //se necesita agregar con comando: user$ npm install body-parser --save
+
+//se instancia la app como un server express
+var app = express();
+
+//respondemos a peticiones tipo get:
+app.get('/',function(req,res){
+        res.send('servidor ejecutandose sin problemas');
+});
+
+
+app.listen(3000,function(){
+    console.log('Server funcionando en puerto 3000  :)');
+});
+</pre>
+<br>
+Ahora probaremos en nuestro dispositivo android este WS, los pasos para esto son los siguientes:<br>
+<ul>
+	<li>Conectar por usb nuestro dispositivo:</li> Asegurate que este en modo developer con soporte para debugg.
+	<li>Abrir Chrome en PC:</li> Escribir en chrome la dirección: <codigo>chrome://inspect/#devices</codigo>
+	<li>Abrir Chrome en Android Device:</li> Asegurarse que esta en modo developer con debugger option seleccionada.
+	<li>Crear puerto de conexión:</li>  En pc en chrome, click on port forward > llenar campo puerto "A" y server IP Address "B" y por último
+	abilitar port foward.
+	<li>Acceder al Server en Android Chrome:</li> En chrome en Android poner la IP: <code>localhost:Port</code> donde port es es puerto libre escrito en "A"
+</ul>
+<br>
+Listo, Tenemos un servidor que responde a Get petitons y probado en Android. :)<br><br>
+<div class="titulo3">
+	Páginas Web
+</div>
+El retornar una página web es muy simple con Express.  Aumentaremos las respuestas de nuestro server con el siguiente código:<br>
+<span class="label label-info"> expresstest.js </span>
+<pre>
+	//equivalente de los imports
+var express = require('express');//se necesita instalar
+var bodyParser = require('body-parser'); //se necesita instalar
+var path = require('path'); //modulo path viene con node.js
+
+//iniciamos una aplicacion express
+var app = express();
+
+var myJson = 
+[
+    {
+        name:'charlie',
+        age:30
+    },
+    {
+        name:'mario',
+        age:20
+    },
+    {
+        name:'lourdes',
+        age:25
+    }
+]
+
+//respondemos a peticiones tipo get en localhost:3000
+app.get('/',function(req,res){
+    res.json(myJson);
+});
+
+//podemos lanzar una respuesta en cualquier path, localhost:3000/public/holacharlito
+app.get('/public/holacharlito',function(req,res){
+    res.send(' entramos a la parte de public...');
+});
+
+//podemos enviar una pagina web de respuestaen localhost:3000/index.html
+app.get('/index.html', function(req, res) {
+    res.sendFile(path.join(__dirname + '/index.html'));
+});
+
+
+//iniciamos el server en el puerto 3000
+app.listen(3000,function(){
+console.log('Server iniciado en puerto 30000   :) ');
+});
+</pre>
+<br><br>
+<div class="titulo3">
+	Validate User/Pass con Node con ExpressJS
+</div>
+<br>
+Veamos un login simple con solo dos textos <code>Post a Servidor Local NodeJS localhost:3000</code><br>
+<form action="//127.0.0.1:3000/" method="post">
+    <input type="text" name="nombre"><br>
+    <input type="text" name="correo"><br>
+    <input type="submit" value="Submit"><br>
+</form>
+<br>
+Y ahora capturamos los valores en nuestro servidor <br>
+
+<span class="label label-info"> expresstest.js </span>
+<pre>	
+//inicio server..
+var express = require('express');
+var path = require('path');
+
+//agregaremos el modulo body-parser
+var bodyParser = require('body-parser'); //se necesita agregar con comando: user$ npm install body-parser --save
+
+//se instancia la app como un server express
+var app = express();
+
+//capturamos el post
+//app.use(express.bodyParser()); //cambiada por la linea posterior
+app.use(bodyParser());
+
+//Aquí es conde capturamos los valores del post. y aparte respondemos a peticiones post.
+app.post('/', function(request, response){
+    // console.log(request.body.user.name);
+    // console.log(request.body.user.email);
+    var nombre = request.body.nombre;
+    var email = request.body.correo;
+    response.send('post capturado con valores = valor 1:'+nombre+", valor2 ="+email);
+});
+
+//respondemos a peticiones tipo get:
+app.get('/',function(req,res){
+        res.send('servidor ejecutandose sin problemas, con nodemone');
+});
+
+
+app.listen(3000,function(){
+    console.log('Server funcionando en puerto 3000  :)');
+});
+</pre>
+<br>
+Listo... ya podemos con esto validar peticiones post a nuestro servidor local.  :)
+<br><br>
+<div class="titulo3">
+	REST Service para archivos estáticos
+</div>
+Para los casos en que queramos tenener un folder de accesso publico, usalmente accedido por peticion GET, lo podemos configurar con 
+Express de la siguiente manera:<br>
+<span class="label label-info"> expresstest.js </span>
+<pre>
+	//testing
+//inicio server..
+var express = require('express');
+var path = require('path');
+
+//se instancia la app como un server express
+var app = express();
+
+//setting middleware
+//app.use(express.static(__dirname + './public')); //Serves resources from public folder
+app.use(express.static('public'))
+
+//respondemos a peticiones tipo get:
+app.get('/',function(req,res){
+        res.send('servidor ejecutandose sin problemas, con nodemone');
+});
+
+app.listen(3000,function(){
+    console.log('Server funcionando en puerto 3000  :)');
+});	
+</pre>
+
+Y ahora colocamos en nuestro folder ROOT, un folder de nombre "public" y en este colocarmoes nuestras imagenes o recursos y
+accederemos a ellos con <codigo>http://localhost:3000/myImage.jpg</codigo>
+</div>
+

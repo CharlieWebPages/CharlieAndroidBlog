@@ -1,0 +1,87 @@
+
+<div class="titulo2">
+	Kotlin Retrofit With Corutines <small>created 10/12/2020 -> updated 04/04/24</small>
+</div>
+<div class="tutos_contenido">
+	Actually.. I'm fixing a wrong tutorial... updated to current year, but also i didnt fix the model,
+	so it will actually fail until u update corresponding model... <br>
+	now... Let's jump into dependencies... <br>
+<span class="label label-info"> Dependencies / Permissions</span>
+<pre>
+//Permissions in Manifest file:
+&lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+
+//Retrofit dependencies
+implementation("com.squareup.retrofit2:retrofit:2.9.0")
+implementation("com.squareup.retrofit2:converter-scalars:2.9.0")
+implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
+//corutines
+implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9")
+</pre>
+
+Now.. as in all architectures, lets start with the model.. (which never changes)<br>
+<span class="label label-info"> DemoModel</span>
+<pre>
+data class DemoModel(
+	val demoCharlito: Boolean = true,
+	val personas: List&lt;Personas&gt;? = null) {
+	data class Personas(
+		val nombre: String = "",
+		val edad: Int = 0,
+		val afiliado: Boolean = false
+	)
+}
+</pre> <br>
+Will do all in our activity.. we'll show a couple of ways.. from basic to more advanced.
+<br>
+<span class="label label-info"> ApiService & ApiService2 Interfaces </span>
+<pre>
+	interface ApiService {
+
+		@GET
+		//fun getModelFromApi(@Url url:String):Response<Empleados>
+		fun getModelFromApi(@Url url:String):Call<EmpleadosFormatted>
+	}
+</pre>
+This ApiService, are almost the same as we use in the classic retrofit example.<br>
+Now, the fun part, let's start the calls.<br>
+<span class="label label-info"> Simple and empty MainActivity.kt </span>
+<pre>
+//We'll start from the onCreate	
+override fun onCreate(savedInstanceState: Bundle?) {
+	super.onCreate(savedInstanceState)
+	setContentView(R.layout.activity_main)
+
+	init()
+}
+
+
+fun init(){
+	val button = findViewById&lt;Button&gt;(R.id.btn_start_call)
+	button.setOnClickListener {
+		Log.d(TAG, "started call...... ")
+		var apiCall = Retrofit.Builder()
+			.baseUrl(url)
+			.addConverterFactory(GsonConverterFactory.create())
+			.build()
+			.create(ApiService::class.java)
+
+		GlobalScope.launch(Dispatchers.IO) {
+			val response:Response&lt;EmpleadosFormatted&gt; = apiCall.getModelFromApi("empleados.json").awaitResponse()
+			if (response.isSuccessful){
+				val empleado = response.body()
+				Log.d(TAG, "completed: "+empleado)
+			} else {
+				Log.d(TAG, "error on it.. "+response.errorBody().toString())
+			}
+
+		}
+		Log.d(TAG, "called outside corutines")
+	}
+}
+
+
+</pre><br>
+And that's all....  GG.<br> Happy Coding.
+</div>

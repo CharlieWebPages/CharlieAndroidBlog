@@ -1,0 +1,128 @@
+
+<div class="titulo2">
+    Lambdas: <small>created 8/12/2018</small>
+</div>
+<div class="tutos_contenido">
+Lambda is the implementation of an interface, but a particular interface (Functional Interface) that only has one method.
+<br>
+<span class="label label-info"> Java Example </span><br>
+<pre>
+
+public class Main {
+
+public static void main(String[] args) {
+
+    Main main = new Main();
+
+    List&lt;Person&gt; personas = Arrays.asList(
+            new Person("charlito","villela",37),
+            new Person("juan","perez",37),
+            new Person("maria","elena",37),
+            new Person("diana","valencia",37),
+            new Person("lizzet","garza",37)
+    );
+
+    //sort list by last name
+    Collections.sort(personas, new Comparator &lt;Person&gt; () {
+        @Override
+        public int compare(Person p1, Person p2) {
+            return p1.getLastName().compareTo(p2.getLastName());
+        }
+    });
+
+    //sort list by last name, same method but with Lambdas.
+    Collections.sort(personas, (Person p1, Person p2) -> p1.getLastName().compareTo(p2.getLastName()));
+
+    //prints all elements in the list
+    main.printPersonas(personas);
+
+    //prints names of people who lastname begins with a 'v'
+    main.printPersonasWithConditional(personas, (Person p) -&gt; (p.getLastName().startsWith("v")) );
+
+}
+
+private void printPersonasWithConditional(List&lt;Person&gt; personas, ICondition condition){
+
+    for (Person person: personas){
+        if (condition.test(person))
+            System.out.println("nombre: "+person.getName()+",  lastName: "+person.getLastName());
+    }
+}
+
+private void printPersonas(List&lt;Person&gt; personas){
+ for (Person person: personas){
+     System.out.println("nombre: "+person.getName()+",  lastName: "+person.getLastName());
+ }
+}
+
+}
+
+interface ICondition{
+
+public boolean test(Person p);
+
+}
+</pre>
+<br>
+Some other example that I found really amazing at the beggining, was a classic <code>btn.setOnClickListener</code> on 
+Android Studio :<br>
+<br>
+<span class="label label-info"> AndroidStudio Example </span><br>
+<pre>
+private void testLambda1() {
+
+Button btn = findViewById(R.id.button);
+btn.setOnClickListener(new View.OnClickListener() {
+    @Override
+    public void onClick(View view) {
+        Log.d(TAG, "classic form: ");
+    }
+});
+
+btn.setOnClickListener( (View view) -> Log.d(TAG, "same but with lamdas  :) ") );
+
+btn.setOnClickListener(  view -> Log.d(TAG, "same but shorter  :) ") );
+}   
+</pre><br>
+
+<div class="titulo2">
+    Method Reference: 
+</div>
+<div class="tutos_contenido">
+simplemente es una nueva notacion para referirnos a los methods estaticos de manera mas directa.
+Its just a notation to refere an static method in a shorter way
+<br>  
+<span class="label label-info"> Example </span><br>
+
+<pre>
+
+(args) -> Class.staticMethod(args)
+//This can be turned into the following method reference:
+
+Class::staticMethod
+</pre><br>
+
+<div class="tutos_contenido">
+Now, using lambdas this is:
+<br>  
+<span class="label label-info"> Example </span><br>
+
+<pre>
+
+// Using a lambda expression
+findNumbers(list, (i1, i2) -> Numbers.isMoreThanFifty(i1, i2));
+
+// Using a method reference
+findNumbers(list, Numbers::isMoreThanFifty);
+</pre>
+
+<br>
+Happy coding :)
+<br><br>
+
+
+
+</div>
+
+
+</div>

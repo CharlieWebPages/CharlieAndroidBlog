@@ -1,0 +1,182 @@
+
+<div class="titulo2">
+    Fluter 201   Rows & Columns
+</div>
+<div class="tutos_contenido">
+Ahora avanzaremos un poco mas con elementos basicos con un UI un poco mas avanzado  <br>
+vamos a obtener este resultado : <br>
+<img src="./assets/ss_app2.png" width="280"/>
+<br>
+
+<span class="label label-info"> Basic UI</span><br>
+<pre>
+import 'package:flutter/material.dart';
+void main() => runApp(const MyApp());
+    
+    
+class MyApp extends StatelessWidget {
+const MyApp({super.key});
+    
+@override
+Widget build(BuildContext context) {
+    return MaterialApp(
+        title: 'Flutter layout demo',
+        home: Scaffold(
+            appBar: AppBar(
+              title: const Text('Flutter layout demo'),
+              backgroundColor: Colors.green,
+            ),
+            body: ContenidoApp,
+          ),
+        );
+      }
+    }
+    
+Widget ContenidoApp = Container(
+    padding: EdgeInsets.all(30.0),
+    child: Column (
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: <Widget>[
+                TextField(
+                    decoration: InputDecoration(
+                        border: OutlineInputBorder(),
+                        hintText: 'Edit text 1',
+                        ),
+                    ),
+    //Renglon extra para claridad                    
+                TextFormField(
+                    decoration: const InputDecoration(
+                            border: UnderlineInputBorder(),
+                            labelText: 'Edit text 2',
+                        ),
+                    ),
+    //Renglon extra para claridad                    
+                      RenglonDeBotones,                                                  
+                    ],
+        )
+    );
+    
+            
+Widget RenglonDeBotones = Container(
+padding: EdgeInsets.all(30.0), 
+    child : Row(   //Recuerda que tambien para poder crear espacios, podemos agregar un widget de espacio (SizedBox (widt:20.0))
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,  //como se alinean en su eje principal
+        mainAxisSize: MainAxisSize.min,                    // como se alinean en su eje secundario..    
+        children: [
+                ElevatedButton(
+                    child: Text("Button Example 1"),
+                                style: ElevatedButton.styleFrom(
+                                  primary: Colors.red,
+                                  elevation: 0,
+                                ),
+                                onPressed: () {},
+                              ),
+    //Renglon extra para claridad
+                OutlinedButton(
+                    child: Text("Button Example 2"),
+                              style: OutlinedButton.styleFrom(
+                                primary: Colors.red,
+                                side: BorderSide(
+                                color: Colors.red,
+                                ),
+                              ),
+                              onPressed: () {},
+                             )
+                ],)
+);
+        
+</pre>
+<br><br><br>
+Ahora agreguemos un sentido mas profesional al desarrollo de un UI en Flutter:<br> Este es el UI que generaremos:<br>
+<img src="./assets/ss_app3.png" width="280"/><br>
+<span class="label label-info"> Login UI</span><br>
+<pre>
+import 'package:flutter/material.dart';
+void main() => runApp(const MyApp());
+
+
+class MyApp extends StatelessWidget {
+const MyApp({super.key});
+
+@override
+Widget build(BuildContext context) {
+return MaterialApp(
+  title: 'Flutter layout demo',
+  home: Scaffold(
+    appBar: AppBar(
+      title: const Text('Flutter layout demo'),
+      backgroundColor: Colors.green,
+    ),
+    body: LoginScreen,
+  ),
+);
+}
+}
+
+
+Widget LoginScreen  = Container(
+decoration: BoxDecoration(
+image: DecorationImage(
+  image: NetworkImage('https://i.pinimg.com/originals/20/b6/8e/20b68e130c7877712c54448e12d372d3.jpg'), 
+  fit:BoxFit.fill,
+),
+),
+//  child: Text('hola mundoooooo'),
+child : Center(
+  child: Formulario
+)
+);
+
+
+Widget Formulario = Container(
+padding: EdgeInsets.symmetric(horizontal: 50.0, vertical: 30.0),
+child: Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      UserTextField,
+      SizedBox(height: 20.0,),
+      PasswordTextField,
+      SizedBox(height: 20.0,),
+      ButtonLogin,
+    ],
+),
+);
+
+Widget UserTextField = TextFormField(
+              decoration: const InputDecoration(
+                        border: OutlineInputBorder(),
+          fillColor: Colors.white,
+          filled: true,
+                        labelText: 'User',
+                        ),
+                    );
+
+Widget PasswordTextField = TextFormField(
+    obscureText: true,
+            decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+        fillColor: Colors.white,
+        filled: true,
+                    labelText: 'Password',
+                ),
+        );
+
+Widget ButtonLogin =   OutlinedButton(
+                child: Text(" Login "),
+                        style: OutlinedButton.styleFrom(
+                        foregroundColor: Color.fromARGB(255, 242, 240, 248),
+          backgroundColor: Colors.blue,
+                        side: BorderSide(
+                                color: Colors.black,
+                                ),
+                        ),
+                        onPressed: () {},
+                        );    
+
+</pre>
+
+
+</div>
+
+
+

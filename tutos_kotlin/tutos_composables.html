@@ -1,0 +1,527 @@
+
+<div class="titulo2">
+    Composables <small>created 01/10/2023 =>updated 05/05/2024</small>
+</div>
+<div class="tutos_contenido">
+<div class="text">
+    I just started to l..... <br>
+    New update!!! delate previous msg, now lets dive into it.<br>
+    Composables are a declarative function, mark with @Composable anotation.<br>
+    Modifiers allow us to decorate our function, size, appearance and behavior, process inputs and add interactions.<br>
+    modifiers allow us to change size, padding, color, and shape. For ejample:<br>
+    In compose we manage the state of the ui to update the ui.. this is very different from the previous way of doing it.<br>
+<br>Composables are inmutable.. we cant hold a reference to them
+<br>for changing the state of the ui, the variable for this, should be contained in a MutableStateObject, with a call 'remember'(retains with recomposition) 
+or 'rememberSaveable'(retains even with configuration changes)
+<br>Compose only updates the ui if the state of something changed  (COMPOSE STATES API) => MutableState
+<br>
+<br>So we change the way we use the variable from.. only the variable to this:
+<ul>
+<li>replace var 'myCounter = 0' to val myCounter:MutableState&lt;Int&gt; = remember{mutableStateOf(0)} </li>
+<li>and where we want to use the variable.. we changed from 'cont: $myCounter' to 'cont $myCounter.value'</li>
+<li>and if we want to update it.. we have to use : 'myCounter.value++' or whatever dif.</li>
+<li>We can reduce the vervosity by declaring it :  'var myCounter by remember {mutableStateOf(0)}' And here we can actuali use the myCounter variable</li>
+</ul>
+</div>
+main components in Composable
+<Table>
+<tr>
+    <th>Column</th>
+    <th>creates a column where u can put elements in a vertical orientation, one after another</th>
+</tr>
+<tr>
+    <th>Row</th>
+    <th>creates a Row where u can put elements in a horizontal orientation, one after another</th>
+</tr>
+<tr>
+    <th>Box</th>
+    <th>creates a field where u can overlap elements so they can be place one above other</th>
+</tr>
+<tr>
+    <th>Surface</th>
+    <th>Same as box, but has additional properties</th>
+</tr>
+<tr>
+    <th>Scaffold</th>
+    <th>Predefined layout, it already has a wireframe, for you to put the appbar, flotable button and content.</th>
+</tr>
+</Table>
+<br>
+
+<span class="label label-info">Example Basic UI</span>
+<pre>
+@Composable
+fun getRadioButtonCard(imageDrawable: Int){
+Row (verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.SpaceBetween,//space correctly
+    modifier = Modifier.width(300.dp).border(3.dp,Color.Gray)){
+    Image(
+        painter = painterResource(id = imageDrawable),
+        contentDescription = "Background Image",
+    )
+    Text("hola mundo",Modifier.align(Alignment.Bottom))
+    RadioButton(selected = false, onClick = { Log.d("zzz","clicked..") })
+}
+}
+</pre>
+<br><br>
+The only way here to alter the ui is modifying some state. bc composables are linked to state.<br>
+So if we want to add a variable and act accordingly.. this should be declare different<br>
+
+<span class="label label-info"> Basic UI interaction</span>
+<pre>
+@Composable
+@Preview
+fun App() {
+var contador by remember { mutableStateOf(0) } //en lugar de var cont=0; 
+Column(modifier = Modifier.padding(20.dp)) {
+    Text("has clickeado el boton $contador veces")
+    Button(onClick = {
+        contador++
+    }) { Text("click me!!") }
+}
+}    
+</pre><br>
+now lets modify the ui a bit more with a radio button.<br>
+<span class="label label-info"> Basic UI interaction</span>
+<pre>
+@Composable
+@Preview
+fun App() {
+var contador by remember { mutableStateOf(0) }
+var isRBSelected by remember { mutableStateOf(false) }
+Column(modifier = Modifier.padding(20.dp)) {
+    Text("has clickeado el boton $contador veces")
+    Button(onClick = {
+        contador++
+    }) { Text("click me!!") }
+    RadioButton(selected = isRBSelected, onClick = { isRBSelected = !isRBSelected })
+}
+}
+</pre>
+
+    
+    <pre>
+//Note, for modifiers the order is crucial, check that if the result is not what we expected!            
+Text(
+modifier = Modifier.padding(10.dp),
+text = "hola mundo... my name is : $myName"   
+) 
+
+//Another example:
+Text(
+modifier =  Modifier
+            .padding(10.dp)
+            .fillMaxWidth()
+            .background(Color.Green),
+        text = "hola mundo... my name is : $myName"   
+) 
+    </pre><br>
+
+Funny thing... we dont have marings in Composables.. we can add an external box, and within that, put our element,
+and set some padding for the external box, which will be the marging for the internal element.<br>
+Example of this:<br>
+<pre>
+@Composable
+fun Greeting(name: String, modifier: Modifier = Modifier) {
+
+Row(
+    modifier = Modifier.background(Color.Gray)
+        .padding(20.dp)
+
+) {
+    Text(
+        text = "Hello $name!",
+        modifier = modifier.background(Color.Red)
+            .padding(20.dp)
+    )
+}
+}    
+</pre><br>
+
+
+    
+</div>
+<br><br>
+
+<br /><br />
+<span class="label label-info"> Composables</span><br>
+<pre>
+//instean of set content, we will use a method call to paint all the view
+setContent {
+Rv_incomposablesTheme {
+    // A surface container using the 'background' color from the theme
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background
+    ) {
+        //Greeting("Android")
+        DetailsContent()
+    }
+}
+}
+
+@Composable  //functions must have this annotations
+fun DetailsContent() {
+
+val employees = remember { Details.EmployDetailsList }
+LazyColumn(
+    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+) {
+    items(
+        employees
+    ) {
+        EmployeeCard(emp = it)
+    }
+}
+}
+
+@Composable
+fun EmployeeCard(emp: EmployDetails){
+Card(
+    modifier = Modifier
+        .padding(horizontal = 8.dp, vertical = 8.dp)
+        .fillMaxWidth(),
+    shape = RoundedCornerShape(corner = CornerSize(16.dp))
+
+) {
+
+    Row(modifier = Modifier.padding(20.dp)) {
+        Column(modifier = Modifier.weight(1f),
+            Arrangement.Center) {
+            Text(
+                text = emp.title,
+                style = TextStyle(
+                    color = Color.Black,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+            )
+            Text(
+                text = "Age :- "+emp.age.toString(),
+                style = TextStyle(
+                    color = Color.Black,
+                    fontSize = 15.sp
+                )
+            )
+            Text(
+                text = "Sex :- "+emp.sex,
+                style = TextStyle(
+                    color = Color.Black,
+                    fontSize = 15.sp
+                )
+            )
+
+            Text(
+                text = "Description :- "+emp.description,
+                style = TextStyle(
+                    color = Color.Black,
+                    fontSize = 15.sp
+                )
+            )
+        }
+        Image(painter = painterResource(emp.ImageId), contentDescription = "Profile Image",
+            contentScale = ContentScale.FillHeight,
+            modifier = Modifier
+                .padding(8.dp)
+                .size(110.dp)
+                .clip((CircleShape) ))
+    }
+}
+}
+</pre><br /><br><br>
+
+<div>
+Now all thats left to do is the model objects
+</div>
+<span class="label label-info">Model / Pojos</span><br>
+<pre>
+//Remember, object in kotlin means an object that can be instanciated only once
+object Details {
+    val EmployDetailsList = listOf(
+        EmployDetails(
+            id = 1,
+            title = "charlito",
+            sex = "Male",
+            age = 5,
+            description = " bla bla blabalablabab alblab labalbal balbl a.",
+            ImageId = R.drawable.e1
+        ),
+        EmployDetails(
+            id = 2,
+            title = "arturo",
+            sex = "male",
+            age = 25,
+            description = "adfjals fkas lkfas jdlaj lks jf;la l lasfdsafd",
+            ImageId = R.drawable.e2
+        ),
+    //..... just add more objects
+}
+
+
+//Now all thats left is the data class EmployDetails
+data class EmployDetails(
+val id: Int,
+val title: String,
+val sex: String,
+val age: Int,
+val description: String,
+val ImageId: Int = 0
+)
+
+</pre>
+
+
+
+<br><br><br><br>
+
+
+<div class="tutos_contenido">
+<div class="text">
+    Now, bc i usually forget how to use the equivalent of '.weight' here are basic examples for the basic bulding blocks of equivalent distrivuted elements
+    in a layout
+</div>
+<br>
+
+<span class="label label-info"> basic blocks in composable</span><br>
+<pre>
+@Composable
+fun testLayout1(){
+Column {
+    Row(Modifier
+        .weight(1f)
+        .background(Color.Gray)) {
+        Row(Modifier
+            .weight(1f)
+            ) {
+            Column(
+                Modifier
+                    .weight(1f)
+            ) {
+                Text(text = "row1 col1", color = Color.White)
+            }
+            Column(
+                Modifier
+                    .weight(1f)
+            ) {
+                Text(text = "row1 col2", color = Color.White)
+            }
+        }
+    }
+    Row(Modifier
+        .weight(1f)
+        .background(Color.Blue)) {
+        Row(Modifier
+            .weight(1f)) {
+            Column(
+                Modifier
+                    .weight(1f)
+            ) {
+                Text(text = "row2 col1", color = Color.White)
+            }
+            Column(
+                Modifier
+                    .weight(1f)
+            ) {
+                Text(text = "row2 col2", color = Color.White)
+            }
+        }
+    }
+    Row(Modifier
+        .weight(1f)
+        .background(Color.Black)) {
+        Row(Modifier
+            .weight(1f)) {
+            Column(
+                Modifier
+                    .weight(1f)
+            ) {
+                Text(text = "row3 col1", color = Color.White)
+            }
+            Column(
+                Modifier
+                    .weight(1f)
+            ) {
+                Text(text = "row3 col2", color = Color.White)
+            }
+        }
+    }
+}
+
+
+}
+
+@Composable
+fun testBasic3(){
+Column {
+    Row(Modifier
+        .weight(1f)) {
+        Text(text = "Row 1, Column 1")
+    }
+    Row(Modifier
+        .weight(1f)) {
+        Text(text = "Row 2, Column 1")
+    }
+}
+
+}
+
+@Composable
+fun testBasic2(){
+Row {
+    Column(
+        Modifier
+            .weight(1f)
+            .background(Color.Gray)
+    ) {
+        Text(text = "Weight = 1", color = Color.White)
+    }
+    Column(
+        Modifier
+            .weight(2f)
+            .background(Color.Blue)
+    ) {
+        Text(text = "Weight = 2", color = Color.White)
+    }
+    Column(
+        Modifier
+            .weight(1f)
+            .background(Color.Yellow)
+    ) {
+        Text(text = "Weight = 1", color = Color.Blue)
+    }
+}
+
+
+}
+
+@Composable
+fun testBasic1(){
+Row(Modifier.height(500.dp)) {
+    Row(
+        Modifier
+            .height(500.dp)
+            .weight(1f)) {
+        Column(
+            Modifier
+                .height(500.dp)
+                .weight(1f)
+                .background(Color.Gray)
+        ){
+            Text(text = "Weight = 1", color = Color.White)
+        }
+        Column(
+            Modifier
+                .weight(2f)
+                .background(Color.Blue)
+        ) {
+            Text(text = "Weight = 2", color = Color.White)
+        }
+    }
+
+    Row(Modifier
+        .weight(2f)) {
+        Column(
+            Modifier
+                .weight(1f)
+                .background(Color.Gray)
+        ){
+            Text(text = "Weight = 1", color = Color.White)
+        }
+        Column(
+            Modifier
+                .weight(2f)
+                .background(Color.Blue)
+        ) {
+            Text(text = "Weight = 2", color = Color.White)
+        }
+    }
+}
+}
+</pre>
+
+<br>
+<br>
+
+<div class="titulo2">
+Composables Smallest example <small>created 06/14/2024</small>
+</div>
+<div class="tutos_contenido">
+<div class="text">
+    updating the use of composable.. to get just the basic.. here is another up to date example..
+</div>
+<br>
+<br>
+<span class="label label-info"> basic blocks in composable</span><br>
+<pre>
+//In the onCreate.    
+setContent {
+
+Column {
+    appBar()
+    card()
+}
+
+}
+
+@Composable
+fun card(){
+Card(
+    shape = RoundedCornerShape(8.dp),
+    border = BorderStroke(2.dp, Color.Gray),
+    modifier = Modifier
+        .fillMaxWidth()
+        .padding(16.dp),
+    colors = CardDefaults.cardColors(
+        containerColor = Color.LightGray
+    ),
+    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+) {
+    Row(modifier = Modifier.padding(16.dp)){
+        Image(
+            painter = painterResource(id = R.drawable.ss_chow), // Replace with your image resource ID
+            contentDescription = "Profile Image",
+            modifier = Modifier
+                .size(100.dp)
+                .clip(CircleShape)
+                .padding(8.dp),
+            contentScale = ContentScale.Crop
+        )
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(text = "Card Title", style = MaterialTheme.typography.titleLarge)
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(text = "This is an example of a basic card view in Jetpack Compose.")
+        }
+    }
+
+}
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun appBar() {
+TopAppBar(
+    colors = TopAppBarDefaults.topAppBarColors(
+        containerColor = MaterialTheme.colorScheme.primary,
+        titleContentColor = MaterialTheme.colorScheme.onPrimary,
+        navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
+        actionIconContentColor = MaterialTheme.colorScheme.onSecondary
+    ),
+
+    title = { Text("My App Bar") },
+
+    actions = {
+        IconButton(onClick = { /* Do something */ }) {
+            Icon(Icons.Default.Favorite, contentDescription = "Favorite")
+        }
+        IconButton(onClick = { /* Do something */ }) {
+            Icon(Icons.Default.Settings, contentDescription = "Settings")
+        }
+    },
+    modifier = Modifier.fillMaxWidth()
+)
+
+}
+
+</pre>
+</div>

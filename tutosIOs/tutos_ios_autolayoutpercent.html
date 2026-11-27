@@ -1,0 +1,43 @@
+
+<div class="titulo2">
+	AutoLayout: Descarga el proyecto <a href="https://github.com/ArturoVillela/ios_autolayout_by_percent">aquí</a>
+</div>
+<div class="tutos_contenido">
+	Uno de los primeros problemas de los desarrolladores de iOS son los AutoLayouts..  Todos lo concideramos un dolor de cabeza, Pero 
+	ya hay formas en las cuales podremos definir layouts verdaderamente autoajustables. <br>
+	Una manera muy facil de crear una especie de grids autoajustables es usar StackViews (Mirar ejemplo de Calculadora), pero 
+	para un caso mas simple y mas comun, veremos como dividir una pantalla en porcentajes (30%, 60% y 10%), usando solamente 
+	constrains.. <br>
+	<ul>
+		<li>Coloca 3 UIViews en el UIView principal</li>
+		<li>Cambiales el color, expandelos a un % similar al que contendran</li>
+		<li>A Cada UIView agregale un label con el % que se desea que cubra</li>
+	</ul>
+	Como muestra la imagen siguiente:
+	<br>
+	<img src="./assets/ios_ss_layout1.png" width="400"/>
+	<br />
+	<br>
+	
+	Comenzaremos con el primer UIView y le agregaremos los constrains de distancia vertical hacia superParent, al igual que a los lados.
+	como muestra la siguiente imagen:
+	<br>
+	<img src="./assets/ios_ss_layout2.png" width="300"/>
+	<br><br />
+	Y ahora viene la parte interezante.
+	cntrl + click sobre nuestro view + drag to superView
+	y elegir Equal Heights como se muestra en la imagen siguiente:<br>
+	<img src="./assets/ios_ss_layout3.png" width="300"/>
+	<br />
+	Despues, con el UIView seleccionado activamos el panel de Size Inspector y editamos el constrain de Proportional Height. <br>
+	Aqui debemos cambiar su Multiplier por el % que queremos que abarque del total.  En este caso 30%.<br>
+	<img src="./assets/ios_ss_layout4.png" width="300"/>
+	<br />
+	<br>
+	Ahora se hace lo mismo para los siguientes UIViews.  Recuerda establecer la coordenada Y de inicio de cada UIView para obtener el
+	resultado correcto.
+	
+	<br><br><br>
+
+</div>
+

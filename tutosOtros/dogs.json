@@ -1,0 +1,34 @@
+
+[
+	{
+	  "title": "first aussy",
+	  "url": "https://dogster.com/wp-content/uploads/2024/03/Australian-Shepherd-Dog.jpg",
+	  "tags": ["animal", "gato", "felino"],
+	  "description": "una pic de un aussy en su entorno natural"
+	},
+	{
+	  "title": "second aussy",
+	  "url": "https://www.akc.org/wp-content/uploads/2017/11/Australian-Shepherd.1-400x267.jpg",
+	  "tags": ["animal", "gato", "felino"],
+	  "description": "otra pic de un pekenin"
+	},
+	{
+	  "title": "third aussy",
+	  "url": "https://dogtime.com/wp-content/uploads/sites/12/2023/08/GettyImages-1333244666.jpg?w=1024",
+	  "tags": ["animal", "gato", "felino"],
+	  "description": "ni idea de donde salio esta.. pero hay va"
+	},
+	{
+	  "title": "forth aussy",
+	  "url": "https://t3.ftcdn.net/jpg/05/97/56/46/360_F_597564670_OJOSisRpDdkmgZHjp7KtLwmHgJNFppI4.jpg",
+	  "tags": ["animal", "gato", "felino"],
+	  "description": "un pekenin como teemoteito"
+	},
+    {
+        "title": "chow chow impostor",
+        "url": "https://t3.ftcdn.net/jpg/06/71/84/22/360_F_671842247_m7viqYYGMp32izZ9z7ly5RyF3dcofx3C.jpg",
+        "tags": ["animal", "gato", "felino"],
+        "description": "un pekenin impostor..."
+      }
+	
+]

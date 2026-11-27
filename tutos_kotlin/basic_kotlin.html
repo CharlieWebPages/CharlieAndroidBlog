@@ -1,0 +1,425 @@
+
+<div class="titulo2">
+	Kotlin introduction<small>created 30/11/2018</small>
+</div>
+<div class="tutos_contenido">
+	<ul>
+
+		<li>Kotlin is statically typed -> performs verification at compile time</li>
+		<li>safe languaje -> by default all variables can't be null </li>
+		<li>Just as Java, Kotlin is executed by JVM, to do this, it must be compiled to bytecode.</li>
+		<li>returns can return the content of an if, or a try-catch</li>
+		<li>Kotlin does not require the classic <code> main(String[] args) </code> method inside a Class, but a simple:<br>
+<pre>fun main(args: Array&lt;String&gt;) {
+	printnl("Hello world")
+}</pre>
+		</li>
+		<li>Starting point of Kotlin isn't a class but a top level function, but still must have the function <code>fun main(args: Array&lt;String&gt;) </code></li>
+		<li>IntellIJ Note: Your kotlin code can be decompile  >Tools >Kotlin >Show Kotlin bytecode -> Decompile </li>
+	</ul>
+	<div class="titulo3">
+			Variables 
+	</div>
+	In Kotlin even the variable are class, and because of that, there are so many methods we can use on them. <br>
+	Kotlin introduces the inmutable variables, and the difference is that an inmutable variable is a constanst.<br>
+	<ul>
+		<li>Inmutable Variable : val myVar:Int = 13 </li>
+		<li>Mutable Variable : var myVar2:Int = 13 </li>
+	</ul>
+	Kotlin, a Null-Safe language.  In kotlin all variables by default don't support null values. so, in order to support we 
+	must modified our variables:<br>
+	<ul>
+		<li>var myDouble:Double? = null  //declare</li>
+		<li>if (myDouble!! > 0) //use it or can be use with an if myDouble != null</li>
+	</ul>
+	<br>
+	Now, let's see Kotlin types
+	<table>
+		<tr>
+			<th>Type</th>
+			<th>Bit width</th>
+			<th>Example</th>
+		</tr>
+		<tr>
+			<th>Double</th>
+			<th>64</th>
+			<th>var myDouble:Double = 25.4;<br>
+				var myDouble2 = 25.4</th>
+		</tr>
+		<tr>
+			<th>Float</th>
+			<th>32</th>
+			<th>var myFloat:Float = 23f<br>
+				var myFloat2= 23f</th>
+		</tr>
+		<tr>
+			<th>Long</th>
+			<th>64</th>
+			<th>var myLong:Long = 23L<br>
+					var myLong2 = 23L</th>
+		</tr>	
+		<tr>
+			<th>Int</th>
+			<th>32</th>
+			<th>var myInt:Int = 23 <br>
+				var myInt2 = 13</th>
+		</tr>			
+	</table><br>
+	<div class="titulo3">
+		Arrays
+	</div>
+	To create an array, we can use a library function arrayOf() and pass the item values to it, so that <code> arrayOf(1, 2, 3) creates an array [1, 2, 3].</code>
+	Alternatively, <code>arrayOfNulls()</code> library function can be used to create an array of a given size filled with null elements.<br>
+	Another option is to use the Array constructor that takes the array size and the function that can return the initial value of each array element
+	given its index:
+	<br>
+	<pre>
+	//Generic Way for Arrays
+	val whatEver = arrayOf(.....) //what ever, string, char, custom class.
+
+
+	//Siple Array
+	val numbers: IntArray = intArrayOf(10, 20, 30, 40, 50)
+	val intArray = IntArray(5) { 0 } 
+	
+	var N = 5;
+	// Array of integers of a size of N
+	val arr = IntArray(N)
+	
+	// Array of integers of a size of N initialized with a default value of 2
+	val arr2 = IntArray(N) { i -> 2 }	
+
+	//String array:
+	val fruits = arrayOf("manzana","pera","mango","melon")
+
+	//Matrix
+	val matrix = Array(5) { IntArray(2) }	
+
+	//this test is true:
+	val num = arrayOf(1,1,1,1)
+    val num2 = Array(4) {1}
+
+    assertTrue(num.contentEquals(num2))
+
+	//Int array
+	val arrayOfInts = arrayOf(1, 2, 3) // creates an array of Integer objects
+val intArrayOfInts = intArrayOf(1, 2, 3) // creates an array of primitive int values
+	</pre>
+	<br>
+	<div class="titulo3">
+		Expressions:
+	</div>
+	Todo en kotlin regresa un valor.. ejemplo:<br>
+	<pre>
+fun myFun(val:Int):String{
+	return if(val % 2 == 0) "es par" else " no es par"
+}		
+
+//fun cadToInt(x:String):Int{
+	return try { x.toInt() } catch (e:NumberFormatException){ 0 }
+}
+	</pre><br>
+
+
+	<div class="titulo3">
+		Delegataion:
+	</div>
+	allows to delegate the funcionality to other object.<br>
+	<pre>
+// Class delegation		
+interface Pinter { fun print()}
+
+class ConsolePrinter:Printer{ override fun print(){ println('printing to console')}}
+
+class FilePrinter:Printer{ override fun print(){ println('printing to file')}  }
+
+//hasta aki. 2 classes k implementan una interface de manera particular..
+
+class DocumentPrinter(printer:Printer) : Printer by printer  //by es la delegacion, 
+
+//aki la implementamos la delegacion:
+fun main() {
+    val consolePrinter = ConsolePrinter()
+    val filePrinter = FilePrinter()
+
+    val document1 = DocumentPrinter(consolePrinter)
+    document1.print() // Output: Printing to console
+
+    val document2 = DocumentPrinter(filePrinter)
+    document2.print() // Output: Printing to a file
+}
+	</pre><br>
+Now lets see property Delegation:
+Delegates de initializacion until its accessed for the fist time
+<pre>
+val lazyValue: String by lazy {
+	println("Computing value...")
+	"Hello, Kotlin!"
+}
+
+fun main() {
+	println("Before accessing lazyValue")
+	println(lazyValue) // Triggers initialization
+	println(lazyValue) // Uses cached value
+}
+</pre>
+And thats is.
+
+	<div class="titulo3">
+		Extensions:
+	</div>
+	<pre>
+Extensions son funciones predefinidas, un ejemplo obvio seria :
+Modifier.height(55.dp)  //donde dp es una extension funcion.
+
+//dp corresponde a :
+
+val Int.dp: Dp
+		get() = Dp(this.toFloat())
+
+	</pre><br>
+
+	
+	<div class="titulo3">
+		Matrix
+	</div>
+	In java was extreamly easy to declare matrix, but in kotlin is a bit different:  <br>
+	<pre>
+int[][] matrix = new int[M][N]; // java
+
+val arrayCol = Array&lt;Estado&gt;(cols){Estado.Free} //Array of custom objects initialized
+
+val matrix = Array(rows, { Array&lt;Estado&gt;(cols){Estado.Free} }) //matrix of custom object initialized
+	</pre>
+	<br>
+	<div class="titulo3">
+		HashMap!!
+	</div>
+	<pre>
+		val map = HashMap&lt;Int,String&gt ()
+
+		map.put..
+		for (key, value in map){
+			..
+		}
+	</pre>
+	<br>
+
+
+
+
+
+	<div class="titulo3">
+		Elvish Operator
+	</div>
+	Return first value or second if the first is null. <br>
+	the sentence: if (myObject!= null)return myObject else return secondObject <br>
+	is the same as:<br>
+	return myObject?:secondObject<br>
+	<br><br>
+
+	<div class="titulo3">
+		Lists, Sets & Maps
+	</div>
+<pre>
+// list -> interface
+val list = ArrayList&lt;Int&gt;()
+list.add(4)
+
+//Set  -> interface   do not accept repets nor maintain order
+val longestWord = HashSet&lt;Char&gt;()
+longestWord.add('c')
+
+//Map -> interface
+val map = HashMap&lt;String, Int&gt;()
+map.put("hola mundo", 1)
+
+//Stack  ->class, extends vector implements List  (dif is vect dont maintain order but stack does, both synchronized)
+val stack = Stack&lt;Char&gt;()
+stack.add('c');  stack.pop()//this returns last char added	
+
+</pre>
+	<br><br>
+	<div class="titulo3">
+			Switch -> When
+	</div>
+	In Kotlin they rename the swith statement for a When. <br>
+	Here is a simple example:<br>
+<pre>
+when(view!!.tag){
+	"calendar" -> { pager?.setCurrentItem(0); Log.d("TAG","This option has two operations") }
+	"cuaderno"->pager?.setCurrentItem(1)
+	"alarma"->pager?.setCurrentItem(2)
+	"agenda"->pager?.setCurrentItem(3)
+	"idea"->pager?.setCurrentItem(4)
+	else -> pager?.setCurrentItem(0)
+}
+</pre>
+<br>
+	<div class="titulo3">
+			Methods
+	</div>
+	Kotlin uses functions instead of methods, Let's remember is pretty much the same thing, but methods is a subrutine of a class.
+	<br>
+<pre>
+fun sumTwoIntegers(var1:Int,var2:Int):Int{
+	return var1+var2
+}	
+</pre>
+<br>
+
+<div class="titulo3">
+	Loops
+</div>
+for loop iterates through anything that provides an iterator.<br>
+<pre>
+//classic 1-10 loop inclusive
+for (i in 1 .. 10){
+	println(" elemnnt : $i")
+}
+
+//usually for looping in an array or collection
+for (item in collection) print(item)
+
+for (item: Int in ints) {
+	// ...
+}
+</pre><br>
+
+
+	<div class="titulo3">
+			Class
+	</div>
+	Kotlin classes are almost identical to Java:
+	<br>
+<pre>
+class MyClass {
+
+	fun grettings(){
+		println("hello world")
+	}
+
+	fun grettings(cad:String){
+		println("hello $cad")
+	}
+}	
+</pre>
+<br>
+Now lets add a constructor to the class:<br>
+<pre>
+class MyClass (name:String){
+
+	init {
+		println("Hello $name")
+	}
+}
+</pre><br>
+Now we just call the class with : <code> MyClass("charlito"); </code>	
+<br>
+<div class="titulo3">
+	Kotlin BEANS/POJO'S (data class)
+</div>
+<br>
+In kotlin we dont have such thing. but something equivalent, it's called Data Object <br>
+Simple Pojo in kotlin:
+<pre>
+data class MyBeanKotlin(val nombre: String, val edad: Int, var equipo: String)
+</pre>
+This class already has its getter/setters methods. 
+<br>
+<div class="titulo3">
+	Companion Object
+</div>
+In kotlin we don't have any static elements as we do in java, instead we have companion objects:<br>
+<pre>
+//class with a companion object
+class MyClass {
+	companion object Factory {
+		fun create(): MyClass = MyClass()
+	}
+}	
+
+
+//we can call this method with:
+val x = MyClass.Companion
+</pre>
+<br>
+
+<div class="titulo3">
+	Lambdas
+</div>
+Sintax <br>
+(Int) -> Boolean  = {x:Int -> x % 2 == 0}<br>
+//signature &emsp;       Its the signature, toma un entero y regresa un Boolean, Normalmente la firma no se 
+muestra en el codigo.<br>
+lo que nos resta la expresion -> {x:Int -> x%2 == 0}<br>
+y aqui vemos al inicio los parametros y despues el cuerpo de la funcion
+&emsp;&emsp;         {parameters -> body }<br>
+
+//definamos una lambda
+val filter: (String) -> Boolean = {it.length > 0 }
+<br>
+Otro uso, es Functional Interface, para los casos en que una clase tiene un solo metodo, se puede omitir
+la especificacion del override, y simplemente poner el cuerpo de la clase.<br>
+<pre>
+	class.setOnClickListener(new View.OnclickListener(){
+		@override
+		public void onClick(View view){
+			//here we put the code
+		}
+	})
+
+	class.setOnClickListener{
+
+	}
+</pre>
+<br>
+
+<div class="titulo3">
+	Higer Order functions
+</div>
+Toma funciones como parametros o regresa un funcion: <br>
+<pre>
+	fun operate(x:Int, y:Int, operation:(Int,Int)-> Int): Int{    //esto es una lambda definition, como variable
+		return operarion (x, y)
+	}
+
+	//llamemosla
+	operate (5,3, operation = {a,b -> a + b})   //esta es la firma (Int, Int) -> Int = {a:Int, b:Int -> a + b }
+
+	operate (5,3) {a,b -> a * b})   // otra forma de llamarlo
+
+</pre>
+<br>
+<div class="titulo3">
+	Function types
+</div>
+In kotlin is a type that represents a function, pretty much like its signature:<br>
+(Int, Int) -> Double
+<br>
+
+
+<div class="titulo3">
+	Corutinas
+</div>
+Main use is to execute code in asinc way.<br>
+Simple example:<br>
+
+<pre>GlobalScope.launch(Dispatchers.IO) { //we start a corutine in a secundary thread
+	val personaDao = db.personaDao()
+	val list = personaDao.getAllElements()
+	....  //we do more stuff 
+	withContext(Dispatchers.Main){   //to work again in the UI thread
+		lista.addAll(list)
+		adapter.notifyDataSetChanged()
+		..... //more stuff in UI thread..
+	}
+}</pre>
+
+Thanks for reading  :)<br>
+Happy coding.<br><br>
+
+</div>
+
+
+

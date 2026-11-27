@@ -1,0 +1,196 @@
+
+<div class="titulo2">
+    Maquetación Web
+</div>
+Maquetación web, se refiere al particionamiento de una página web y posicionamiento de sus elementos internos para lograr la estructura deseada.
+<br> El elemento principal para lograr esto es la etiqueta <codigo>div</codigo>  esta nos permite crear recuadros contenedores de cualquier dimencion y 
+colocarlos en cualquier posicion deseada. <br>
+Iniciaremos tratando de crear la maqueta siguiente:<br>
+<img src="assets/maqueta1.png" />
+
+<br>
+<span class="label label-info">  Template </span>
+<pre>	
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"&gt;
+    &lt;title&gt;maqueta&lt;/title&gt;
+    &lt;meta name="viewport" content="width=device-width; initial-scale=1.0"&gt;
+    &lt;style&gt;
+    body {
+        background-color: linen;
+        text-shadow: 1px 1px black;
+        text-align: center;
+        vertical-align: middle;
+    }		
+    #contenedor {
+        color: #FFF;
+        width : 600px;
+        height : 600px;
+        border-style: solid;
+        border-color: #000;
+    }		
+    #header{
+        width:auto;
+        height: 100px;
+        line-height: 100px; /* para centrar el texto*/
+        background-color:#DCA7A7;
+    }
+    #nav{
+        width:auto;
+        height: 100px;
+        line-height: 100px;  
+        background-color :#EB9316;
+    }		
+    #container_info{
+        width:auto;
+        height: 300px;
+        background-color : #F8F8F8;
+    }
+    #footer{
+        width:auto;
+        height: 100px;
+        background-color:#265A88;
+        line-height:100px;
+    }
+    #left{
+        width : 400px;
+        height : 300px; 
+        float:left;
+        background-color:#F5E79E;
+    }
+    #right{
+        width:200px;
+        height :300px;
+        float: right;
+        line-height:300px;
+        background-color:#6666FF;
+    }
+    div span { 
+        margin-left :10px;
+        margin-top:30px;
+    }
+    #section,#article1, #article2{
+        width : 396px;
+        height : 97px; 
+        line-height: 100px;
+        margin:2px;
+    }
+    #article1{
+        background-color:#3E8F3E;
+    }
+    #article2{
+        background-color:#3E8F3E;
+    }
+&lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;div id="contenedor"&gt;
+        &lt;div id = "header"&gt;
+            &lt;span&gt;
+            Header&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div id = "nav"&gt;
+            &lt;span&gt;
+            Nav&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div id = "container_info"&gt;
+            &lt;div id = "left"&gt;
+                &lt;div id = "section"&gt;&lt;span&gt;section&lt;/span&gt;&lt;/div&gt;
+                &lt;div id = "article1"&gt;&lt;span&gt;article 1&lt;/span&gt;&lt;/div&gt;
+                &lt;div id = "article2"&gt;&lt;span&gt;article 2&lt;/span&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div id = "right"&gt;
+                &lt;span&gt;right&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div id="footer"&gt;
+            &lt;span&gt;Footer&lt;/span&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre><br>
+En este simple ejemplo vemos como se maqueta un sitio web haciendo uso de sus divs, los cuales fueron remplazados en html5 por tags, por ejemplo
+<codigo>div id = 'footer' es ahora, el tag &lt;footer&gt;  </codigo><br> 
+<div class="titulo2">
+    DOM.
+</div>
+Document Object Model, es una interface para renderizar html, en la cual concidera a todos los objetos como un nodo dentro de un arbol
+<br>
+<img src="assets/dom_model.png" style="width:400px"/><br>
+Como se observa en la imagen, es posible acceder a cualquier elemento recorriendo un camino de nodos.<br><br>
+<div class="titulo2">
+    Box Model
+</div>
+Ya que sabemos que cada elemento es un nodo en si, y este puede contener mas elementos (nodos a su ves), es importante saber que estos nodos, son 
+conciderados como cajas, y tienen propiedades que afectan su tamaño y en ultima medida su display en html.<br>
+<img src="assets/box_model.png" style="width:400px"/><br>
+<div class="titulo2">
+    CSS
+</div>
+Mejor conocidas como hojas de estilo ó Cascading Style Sheets, en un lenguaje usado para describir la presentacion de un documento escrito en markup language
+como es HTML.<br>Describir todas sus componentes es algo muy fuera de las posibilidades e intenciones de este tutorial, pero veremos los aspectos mas relevantes <br>
+<ul>
+<li> Display </li> Especifica el tipo de caja que tendra este nodo en cuestion. 
+    <ul>
+        <li>inline</li>Valor predefinido, usado para poner multiples cajas de manera continua horizontalmente
+        <li>block</li>Muestra el elemento como unico dentro de su padre, como si hubiera salto de linea antes y despues del mismo.
+        <li>none</li> Oculta el elemento, como si no existiera dentro del dom.
+        <li>inerith</li> Tiene el mismo valor que el padre
+    </ul>
+<li>Position</li> Asi como display nos indica como se muestra, Position, nos indica donde se mostrará.<br>
+    <ul>
+        <li>static</li>Valor predefinido, sigue el flujo normal de la página sin ninguna alteración.
+        <li>relative</li>Se utiliza en combinación con <codigo>top, right, bottom </codigo> y los valores negativos son validos.  Desplaza el nodo de su 
+        posición standar X numero de pixeles de acuerdo se especifique en sus propiedades. ejem: <br>
+<pre>
+#myDiv {
+    position: relative;
+    left: 30px;
+    top:-50px;
+    }
+</pre><br>
+        Mueve el nodo 30 pixeles hacia la izquierda y 50 hacia abajo.
+        <li>fixed</li> Posicion relativa al ViewPort, por lo que no importa como se scrolle el navegador, este nodo seguirá en el mismo lugar.
+        <li>absolute</li> Similar a fixed, pero se refiere a la posición que tendra conforme a su nodo contenedor.
+    </ul>
+</ul>
+
+<br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

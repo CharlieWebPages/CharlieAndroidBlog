@@ -1,0 +1,175 @@
+
+<div class="titulo2">
+    Dart ejercicios
+</div>
+<div class="tutos_contenido">
+Ok.. como buenos programadores vamos a resolver ejercicios basico antes de desarrollar apliaciones..<br><br>
+<br>
+<span class="label label-info"> Leap Day</span><br>
+<pre>
+
+//Es leap year si es divicible por 4 
+//no es si aparte es divisible por 100 
+
+
+void main() {
+    print('Hello, World!  I am a dart developer!!  ');
+  }
+
+  void init(){
+
+    int y1 = 2000;
+    int y2 = 2024;
+    int y3 = 2030;
+    
+    isLeapYear(y2);
+  }
+  
+  void isLeapYear(int year){
+    
+    //Es leap year si es divicible por 4 
+    //y no es si aparte es divisible por 100 
+    
+    bool case1 = (year % 4) == 0;
+    bool case2 = (year % 100) == 0;
+    print ('case1;$case1,  case2:$case2');
+    
+    if (case1 & !case2)
+        print ('lo es');
+    else
+      print ('no lo es');
+    
+  }
+</pre>	
+<br><br><br>
+
+<span class="label label-info"> Fibonacci </span><br>
+<pre>
+//clasica funcion, ejemplo : cad final : 0 - 1- 1- 2- 3- 5- 8- 13
+//cant es el numero de elementos en el ciclo a imprimir
+void init(int cant){
+print('cant : $cant');
+
+int base = 0;
+int nuevo = 1;
+if (cant &lt;= 0 ) {
+  print('cantidad invalida');
+  return;
+}
+if (cant == 1) {
+  print ('0');
+} else if (cant ==2) {
+  print ('0 1');
+  return;
+}
+
+cant = cant-2;
+
+String cadFinal =('$base - $nuevo' );
+print(cadFinal);
+for (var i=0; i&lt;cant; i++){
+  int temp = nuevo;
+  nuevo = base+nuevo; 
+  base= temp;        
+  cadFinal = cadFinal + ("- $nuevo');
+}
+
+print('cad final : $cadFinal');
+
+}
+</pre>	
+<br><br>
+
+
+<span class="label label-info"> Es Palindromo?</span><br>
+<pre>
+//donde cadena es la palabra a definir si es o no, palindromo...  
+//tiene unos prints para debugeo
+
+void init(String cadena){
+print(cadena);
+
+cadena = cadena.toLowerCase().trim();
+cadena = cadena.replaceAll(' ','');
+String invertedString = cadena.split('').reversed.join('');
+print(invertedString);
+
+if (identical(cadena,invertedString)){
+print('es palindromo');
+return;
+}
+print('no es palindromo');
+}
+</pre>
+<br><br>
+<span class="label label-info"> Secuencia Perdida </span><br>
+<pre>
+//Encuentra el numero perdido del array que tiene una secuencia de numeros.
+//ejemplo arr[] = {2,5,6,4,7} -> el resultado es 3
+
+//Nota sacado de https://dart.dev/language/collections
+//Dart, arrays are List objects, so most people just call them lists.
+
+
+//next = 3, lista pos 2 = [8, 2, 3, 6, 4, 7][x]
+
+void main() {
+
+List&lt;int&gt; list = [8,2,3,6,4,7];  //otra forma es : var list = [2,5,6,4,7]; 
+print(list);
+//print(list.runtimeType); //a que objeto lo transforma..
+init(list);
+
+//better approach
+init2();
+}
+
+void init(List&lt;int&gt; lista){
+//find lowest number;
+var lowest = lista[0];
+for (var i=1;i&lt;lista.length;i++){
+  if (lista[i]&lt;lowest){
+    lowest = lista[i];
+  }
+}
+print('lowest is $lowest');
+
+for (var i=0;i&lt;lista.length;i++){
+  int next = lowest+1;
+  bool found = false;
+  for (var x=0;x&lt;lista.length;x++){
+    if (next == lista[x]){
+      found = true;
+      lowest =next;
+      break;
+    }
+  }
+  if (!found){
+    print('valor faltante $next');
+    break;
+  }
+}
+}
+
+//better solution....
+void init2(List&lt;int&gt; lista){
+
+print('list:  $lista');
+lista.sort();
+
+print('list:  $lista');
+int lowest = lista[0];
+
+for (var i=1;i&lt;lista.length;i++){
+  if (lista[i] == (lowest+1)){
+    lowest++;
+  } else{
+    lowest++;
+    print('numero faltante : $lowest');
+    break;
+  }
+}
+}
+
+</pre>
+

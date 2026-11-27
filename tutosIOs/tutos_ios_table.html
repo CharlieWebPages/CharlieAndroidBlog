@@ -1,0 +1,122 @@
+
+<div class="titulo2">
+	CustomTableView: Descarga el proyecto <a href="https://github.com/ArturoVillela/JsonEnAndroid">aquí</a>
+</div>
+<div class="tutos_contenido">
+	Realizar una lista customizada en swift tiene truco, pues no es algo intuitivo. Requiere agregar un TableViewCell, sobre el 
+	cual pondremos nuestros elementos para customizar nuestra tabla.<br/>
+	*Agregaremos una TablaView dentro de nuestro ViewController<br/>
+	*Dentro de nuestra nueva tabla, le colocaremos un TableViewCell<br/>
+	*Crearemos una clase auxiliar que herede de UITableViewCell : TableViewCell<br/>
+	*Ligar nuestro ViewCell a esta clase recien creada<br/><br/>
+	Debe verse como en la siguiente imagen:
+	<br>
+	<img src="./assets/ios_ss_table1.png" width="680"/>
+	<br />
+	Dentro de esta celda es donde colocaremos lo que querramos mostrar en nuestra, labels, botones, imagenes, etc.<br/>
+	De la misma forma que con cualquier tabla, debemos de ligarla al ViewController por medio de Delegate y dataSource, 
+	asi como con un outlet de referencia.<br/>
+	<img src="./assets/ios_ss_table2.png" width="300"/>
+	<br />
+	De manera similar, necesitamos los outles de nuestro renglon que deben estar ligados a nuestra clase que hereda de 
+	UITableViewCell, en nuestro caso: "TableViewCell" como se muestra en la siguiente imagen.
+	<br>
+	<img src="./assets/ios_ss_table3.png" width="450"/>
+	<br />
+	Por ultimo solo falta ponerle un nombre Identifier a nuestra UITableViewCell, Esto es muy importar para crear una referencia.
+	Nuestro ViewController queda:
+<br/>
+	<span class="label label-info"> ViewController </span>	
+<pre>
+
+import UIKit
+
+
+
+class ViewController: UIViewController,UITableViewDataSource ,UITableViewDelegate {
+
+    
+    @IBOutlet var tableView: UITableView!
+    
+    let myArray = ["Bus","Helicopter","Truck","carro","moto","otros"]
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        let button = UIButton()
+        button.frame = CGRectMake(0, 0, 51, 31) //won't work if you don't set frame
+        button.setImage(UIImage(named: "icon_info"), forState: .Normal)
+        button.addTarget(self, action: Selector("fbButtonPressed"), forControlEvents: .TouchUpInside)
+        
+        let barButton = UIBarButtonItem()
+        barButton.customView = button
+        self.navigationItem.rightBarButtonItem = barButton
+        
+    }
+    
+    func fbButtonPressed(){
+        print("clicked on selector...")
+    }
+    
+
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+        // Dispose of any resources that can be recreated.
+    }
+    
+    func numberOfSectionsInTableView(tableView: UITableView) -> Int {
+        return 1
+    }
+    
+    func tableView(tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return myArray.count
+    }
+    
+    func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: NSIndexPath) -> UITableViewCell {
+        let cellIdentifier = "myIdentificador"
+        
+        let cell = tableView.dequeueReusableCellWithIdentifier(cellIdentifier, forIndexPath: indexPath) as! TableViewCell
+        
+        cell.labelNumeroCC.text = myArray[indexPath.row]
+
+        cell.backgroundColor = UIColor.clearColor()
+        self.tableView.backgroundColor = UIColor.clearColor()        
+        
+        if (indexPath.row == 0){
+            cell.ivSelected.image = UIImage(named: "icon_selected")
+        }else{
+            //cell.ivSelected.image.
+        }
+        
+        return cell
+        
+    }
+}	
+</pre>
+<br/>
+Y nuestra clase personalizada no tiene practicamente nada, solo las referencias a los View que les agregamos:
+<br/>
+	<span class="label label-info"> TableViewCell </span>
+<pre>
+import UIKit
+
+class TableViewCell: UITableViewCell {
+    
+    
+    @IBOutlet var ivCreditCard: UIImageView!
+    @IBOutlet var ivSelected: UIImageView!
+    @IBOutlet var labelNumeroCC: UILabel!
+    
+    override func awakeFromNib() {
+        super.awakeFromNib()
+    }
+
+    override func setSelected(selected: Bool, animated: Bool) {
+        super.setSelected(selected, animated: animated)
+
+    }
+}	
+	
+</pre>
+</div>
+

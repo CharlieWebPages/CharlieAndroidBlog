@@ -1,0 +1,86 @@
+
+<div class="titulo2">
+    Pattern Designs: Este tutorial no tiene repositorio!
+</div>
+<div class="tutos_contenido">
+Cuando nos referimos a Patter Design, (Patrones de diseño), estamos hablando de soluciones generales comunes reutilizables para problemas 
+communes en desarrollo de software.<br>
+<code>Información basada en libro Java Design Patterns, by Rohit Joshi</code>
+<br>
+<br>
+los patrones de diseño se pueden dividir en tres categorias<br>
+<ul>
+    <li><b>Creational Patterns : </b>
+        Patrones usados en el proceso de instanciación de los objetos. Encapsulan que clases usa el sistema y como estas clases son creadas y organizadas.
+        <ul>
+            <li type="circle">Factory Method: Selecciona la instancia apropiada dentro de un metodo designado como Factory.</li>
+            <li type="circle">Builder: Contiene una serie de metodos builder, para construir un objeto, en lugar de multiples constructores</li>
+            <li type="circle">Singleton: Cuando deseas tener una instancia unica de una clase. (Fallará este patron en aplicación multihilos, amenos que se agregue Synchronized)</li>
+        </ul>
+    </li>
+    <li><b>Structural Pattern:</b>
+        Se refiere a como integrar clases y objetos para formar grandes estructuras.
+        <ul>
+            <li type="circle">Adapter: Como en el mundo real, representa una interface de comunicacion entre 2 interfaces o clases incompatibles
+            </li>
+            <li type="circle">Composite: Basado en arboles, permite construccion y manejo uniforme de objetos, al agruparlos todos como nodos, que pueden ser
+            componentes(si tienen hijos) ú hojas.</li>
+            <li type="circle">Proxy: Crear un objetro que controla el accesos a otro objeto.</li>
+            <li type="circle">Flyweight Pattern: Crea un objeto por tipo de objeto, cuando se requiere un objeto similar, se agreaga el mismo objeto con propiedades diferentes</li>
+        </ul>
+    </li>
+    <li><b>Behavior Patterns:</b>
+        Se refieren a los algoritmos y asignacion de responsabilidades entre varios objetos y tambien la comunicacion entre estos.
+        <ul>
+            <li type="circle">Chain of Responsibility : Contiene una serie de objetos agrupados alineados secuencialmente y por responsabilidades, si un objeto puede
+            procesar la peticion, lo hace, si no, la pasa al siguiente objeto</li>
+            <li type="circle">Command</li>
+            <li type="circle">Interpreter</li>
+            <li type="circle">Observer: Define one-to-many dependencias entre objetos, para cualdo el estado de un objeto cambie, todos sus dependientes son notificados
+            y actualizados automaticamente. Nota, ya hay en java una interface Observable, para este patron, cuenta con metodos subscribe y unsubscribe
+            </li>
+        </ul>
+    </li>
+</ul>
+<br>
+<div class="titulo2">
+    Architecture pattern: Expresa un esquema de organización estructural para un sistema de software. Tienen mayor grado de abstracción que los pattern design.
+</div>
+<br>
+<ul>
+    <li>
+        <b>MVC : </b>Modelo arquitectónico que separa los datos de la lógica de negocio. usado principalmente en web.
+        <ul>
+            <li type="circle">Modelo: Es la representación de la información,son las estructuras de datos y los métodos para accesarlos </li>
+            <li type="circle">Controlador: Usuario accede al controler, este modifica el modelo</li> 
+            <li type="circle">Vista: Presenta el modelo actualizado al usuario</li>
+        </ul>
+    </li>
+    <li>
+        <b>MVP : </b>Modelo arquitectonico derivado de MVC, usado principalmente para interfaces de usuario.
+        <ul>
+            <li type="circle">Modelo: Es la representación de la información,son las estructuras de datos y los métodos para accesarlos</li>
+            <li type="circle">Presenter: Contiene toda la logica, a diferencia de mvp, el presenter es responsable de actualizar la vista</li> 
+            <li type="circle">Vista: Presenta el modelo en formato adecuado para interactuar, tambien representa la información de salida. no tiene logica y solo interactua con el presenter</li>
+        </ul>
+    </li>
+    <li>
+        <b>MVVM : </b>Modelo arquitectonico derivado de MVC, usado cuando existe soporte avanzado de 'data binding'
+        <ul>
+            <li type="circle">Modelo: Es la representación de los datos y la información, los métodos para accesarlos</li>
+            <li type="circle">ViewModel: Es una implementación del patrón de Obvser.</li> 
+            <li type="circle">Vista: No es pasiva, contains data-binding, eventos y conducta. se sincroniza con el ViewModel</li>
+        </ul>
+    </li>
+</ul>
+<br>
+<br>
+<div class="titulo2">
+    Agile Development Cycle: Este tutorial no tiene repositorio!
+</div>
+<img src='./assets/agile.png'>
+
+</div>
+
+
+

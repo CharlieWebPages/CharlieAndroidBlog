@@ -1,0 +1,285 @@
+
+<div class="titulo2">
+	Calculadora: Descarga el proyecto <a href="https://github.com/ArturoVillela/swiftCalculadora">aquí</a>
+</div>
+<div class="tutos_contenido">
+	Uno de los proyectos clasicos que requiere un conocimiento basico del lenguaje/IDE es el desarrollo de una 
+	calculadora.   Este tutorial usa Swift 3.0 y XCode 8.2.1. <br>
+	Este proyecto esta generado para Iphone, pero es autoajustable para tablets.<br>
+	iniciamos:
+	<br>
+	<img src="./assets/ios_ss_cal1.png" width="400"/>
+	<br />
+	<br>
+	Lo primero sobre lo que nos enfocaremos es el layout. Para este layout usaremos StackViews. <br>
+	Generemos un layout con la estructura basica similar a una calculadora (No hay que preocuparse por que se vea exacto) y 
+	como se muestra en la siguiente imagen
+	<br>
+	<img src="./assets/ios_ss_cal2.png" width="400"/>
+	<br /><br />
+	Despues agruparemos en StacksViews las columnas como se muestra en la siguiente imagen:
+	<br>
+	<img src="./assets/ios_ss_cal3.png" width="400"/>
+	<br /><br />
+	Una ves agrupados todos las columnas en StacksViws, estos Stacks los agruparemos en otro StackView pero horizontal.<br>
+	Es muy importante asegurarnos que este ultimo StackView tiene un Axis Vertical y los demas un Axis Horizontal. <br>
+	De la misma manera, el Aligmente debe ser fill y la Distribution Fill Equally.  Para poder tener un efecto similar a un 
+	grid.  Como se aprecia en la siguiente imagen
+	<br>
+	<img src="./assets/ios_ss_cal4.png" width="400"/>
+	<br /><br />
+	
+	Una ves terminado el layout procedemos a la logica.  Esto puede desarrollarse de multiples formas, aqui mostraremos una forma 
+	simple para hacer una calculadora totalmente funcional.<br>
+	<ul>
+		<li>Primero crearemos los IBActions de todos los numeros y el boton "."</li>
+		<li>Les definimos su tag del 0 al 10, donde el 10 es el punto decimal</li>
+		<li>De manera similar creamos los IBActions de los botones de operacion ( %,x,-,+,= )</li>
+		<li>De igual manera les asignaremos los tags correspondientes del 0-4</li>
+		<li>Creamos un IBOutlet referenciando al TextField donde pondremos los digitos y los resultados.</li>
+	</ul>
+	
+	Esto se ve en codigo de la siguiente forma:<br>
+<span class="label label-info"> Codigo Swift </span>	
+<pre>
+import UIKit
+
+class ViewController: UIViewController {
+    //definimos las variables auxiliares.
+    var primerValor : String = "0"
+    var segundoValor : String = "0"
+    var decimalAgregado  = false;
+    var segundoValorAgregado = false;
+    
+    // Enums.  para manejar los operadores por nombre, no por button.tag
+    enum Operador{
+        case SUMA,RESTA,DIVICION,MULTIPLICACION,TERMINAR, NONE
+    }
+    
+    var operador : Operador = Operador.NONE
+    
+    @IBOutlet weak var tfResultado: UITextField!
+    
+    //cada boton le asignamos un tag 0-10 (10 es el punto)
+    //Todos los btns tipo numero conectan a este IBAction
+    @IBAction func btnNumberTapped(_ sender: UIButton) {
+    }
+    
+    //Tags : %0, x1, -2, +3, =4
+    //Todos los btns tipo operador se conectan a este IBAction
+    @IBAction func operadorClicked(_ sender: UIButton) {
+    }
+    
+</pre>
+<br/><br />
+La solucion que implentaremos es, dectar si estamos tecleando el primer o segundo numero sobre el que queremos operar, y tambien
+guardar el operador seleccionado.<br>
+
+<pre>
+	//cada boton le asignamos un tag 0-10 (10 es el punto)
+    @IBAction func btnNumberTapped(_ sender: UIButton) {
+        print("buton clicked : \(sender.tag)")
+        sender.setTitleColor(UIColor.blue, for: UIControlState.selected)
+        
+        if operador == .NONE {
+            formatNumber(number: sender.tag, indice : 1)
+        }
+        else {
+            formatNumber(number: sender.tag, indice : 2)
+        }
+    }
+    
+    //Este metodo actualiza el valor del numero1 o numero2 sobre el que operaremos y tambien actualiza el TextField resultado.
+    func formatNumber(number:Int, indice:Int){
+        var xValor = "";
+        if indice == 1{ xValor = primerValor; }
+        else{ xValor = segundoValor; }
+        
+        if (xValor == "0" && number == 10) {
+            xValor = "0.";
+            decimalAgregado = true;
+            return;
+        }else if (xValor == "0" && number == 0){
+            return;
+        }
+        
+        //si no es el digito "."
+        if (number != 10){
+            if (xValor == "0"){ xValor = ""; }
+            xValor = xValor + "\(number)"
+        }else{
+            if (!decimalAgregado){
+                decimalAgregado = true;
+                xValor = xValor + ".";
+            }
+        }
+        tfResultado.text = xValor;
+        
+        if indice == 1{ primerValor = xValor; }
+        else{ segundoValor = xValor;segundoValorAgregado = true; }
+    }
+</pre>
+<br>
+Ahora determinamos que hacer al precionar un btn de operador:
+<pre>
+	 //Tags : %0, x1, -2, +3, =4
+    @IBAction func operadorClicked(_ sender: UIButton) {
+        
+        if (sender.tag == 4 && segundoValorAgregado == false) {return;}
+        
+        if (segundoValorAgregado != true){
+            setOperadorSeleccionado(numOperador: sender.tag);
+            decimalAgregado = false;
+        }else{
+        	//Produce el resultado final
+            terminaOp();
+        }
+        
+    }
+    
+    func setOperadorSeleccionado(numOperador : Int){
+        switch numOperador {
+           case 0: operador = .DIVICION;
+           case 1: operador = .MULTIPLICACION;
+           case 2: operador = .RESTA;
+           case 3: operador = .SUMA;
+           default : operador = .TERMINAR;
+        }
+    }
+</pre>
+<br>
+Y voila..  Hemos terminado, nuestro codigo final quedaria:<br>
+<pre>
+	//
+//  ViewController.swift
+//  Calculadora
+//
+//  Created by User on 3/27/17.
+//  Copyright © 2017 User. All rights reserved.
+//
+
+import UIKit
+
+class ViewController: UIViewController {
+    
+    var primerValor : String = "0"
+    var segundoValor : String = "0"
+    var decimalAgregado  = false;
+    var segundoValorAgregado = false;
+    
+    enum Operador{
+        case SUMA,RESTA,DIVICION,MULTIPLICACION,TERMINAR, NONE
+    }
+    
+    var operador : Operador = Operador.NONE
+    
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // Do any additional setup after loading the view, typically from a nib.
+    }
+
+    @IBOutlet weak var tfResultado: UITextField!
+    
+    
+    //cada boton le asignamos un tag 0-10 (10 es el punto)
+    @IBAction func btnNumberTapped(_ sender: UIButton) {
+        print("buton clicked : \(sender.tag)")
+        sender.setTitleColor(UIColor.blue, for: UIControlState.selected)
+        
+        if operador == .NONE {
+            formatNumber(number: sender.tag, indice : 1)
+        }
+        else {
+            formatNumber(number: sender.tag, indice : 2)
+        }
+    }
+    
+    func formatNumber(number:Int, indice:Int){
+        var xValor = "";
+        if indice == 1{ xValor = primerValor; }
+        else{ xValor = segundoValor; }
+        
+        if (xValor == "0" && number == 10) {
+            xValor = "0.";
+            decimalAgregado = true;
+            return;
+        }else if (xValor == "0" && number == 0){
+            return;
+        }
+        
+        //si no es el digito "."
+        if (number != 10){
+            if (xValor == "0"){ xValor = ""; }
+            xValor = xValor + "\(number)"
+        }else{
+            if (!decimalAgregado){
+                decimalAgregado = true;
+                xValor = xValor + ".";
+            }
+        }
+        tfResultado.text = xValor;
+        
+        if indice == 1{ primerValor = xValor; }
+        else{ segundoValor = xValor;segundoValorAgregado = true; }
+        
+    }
+    
+    //Tags : %0, x1, -2, +3, =4
+    @IBAction func operadorClicked(_ sender: UIButton) {
+        
+        if (sender.tag == 4 && segundoValorAgregado == false) {return;}
+        
+        if (segundoValorAgregado != true){
+            setOperadorSeleccionado(numOperador: sender.tag);
+            decimalAgregado = false;
+        }else{
+            terminaOp();
+        }
+        
+    }
+    
+    func setOperadorSeleccionado(numOperador : Int){
+        switch numOperador {
+           case 0: operador = .DIVICION;
+           case 1: operador = .MULTIPLICACION;
+           case 2: operador = .RESTA;
+           case 3: operador = .SUMA;
+           default : operador = .TERMINAR;
+        }
+    }
+    
+    func terminaOp(){
+        print("res = \(primerValor) (\(operador)) \(segundoValor)");
+        let val1 = Double (primerValor)!
+        let val2 = Double (segundoValor)!
+        
+        var resultado : Double = 0;
+        
+        switch operador {
+        case .DIVICION: resultado = (val1/val2);
+        case .MULTIPLICACION: resultado = val1 * val2;
+        case .SUMA: resultado = val1 + val2;
+        case .RESTA: resultado = val1 - val2;
+        default: return;
+        }
+        
+        tfResultado.text = "\(resultado)";
+        
+        operador = Operador.NONE;
+        //estadoOperacion = EstadoOperacion.CAPTURA_PRIMER_NUMERO;
+        segundoValorAgregado = false;
+        primerValor = "0"
+        segundoValor = "0"
+        decimalAgregado = false
+    }
+
+}
+</pre>
+
+
+<br><br>and as always.... <br>
+happy coding!!
+
+</div>
+

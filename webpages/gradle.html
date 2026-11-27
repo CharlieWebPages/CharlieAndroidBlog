@@ -1,0 +1,56 @@
+<div class="titulo2">
+	Gradle!!<small>created 21/12/2024</small>
+</div>
+<div class="tutos_contenido">
+    Yes, it was long due. But lest get on it. <br>
+    Documentation said, its a open-source build automation tool, but in the daily use, gradle is a task executer.<br>
+
+    <span class="label label-info">example</span><br>
+<pre>/my_android_project_folder gradle test    //execute this task in command line, will result in running all tests
+
+    //output console:
+    BUILD SUCCESSFUL  in 9s
+    12 actionable tasks: 28 executed
+</pre>
+<br>
+Manejo de dependencias es ahora basado en el archivo 'libgs.versions.toml', como se puede ver, abriendo el
+ build.gradele (Module:app) <br>
+ Tienes las dependencias de la forma:<br>
+ <span class="label label-info">build.gradle (Module:app)</span><br>
+ <pre>dependencies {
+
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    .....
+</pre>
+Estas corresponden a el archivo 'libs.version.toml' <br><br>
+<span class="label label-info">libs.versions.toml</span><br>
+<pre>[libraries]
+    androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+    junit = { group = "junit", name = "junit", version.ref = "junit" }
+    androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+    .....
+</pre><br>
+
+por ejemplo, si quisieramos agregar timber, viewmode y retrofit librarias.. deberimoas de agregarlas asi:
+<br>
+<span class="label label-info">libs.versions.toml</span><br>
+<pre>
+//en libs.version[versions]
+navigationCompose = "2.8.5"
+...
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
+
+//y en gradle.kt:
+implementation(libs.androidx.navigation.compose)
+
+
+//Lo cual en Gradle.kt es ekivalente a :
+val compose_version = "2.4.1"
+....
+implementation("androidx.navigation:navigation-compose:$navigationCompose")
+
+
+</pre>
+
+<br>

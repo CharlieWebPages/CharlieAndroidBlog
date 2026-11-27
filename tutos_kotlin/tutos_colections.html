@@ -1,0 +1,144 @@
+
+<div class="titulo2">
+	Java/Kotlin Structures <small>created 06/12/2018</small>
+</div>
+<div class="tutos_contenido">
+		<div class="titulo3">
+				Java Collection <small>created 10/12/2018</small>
+			</div>
+	Looking into the java docs from Oracle, Collection represent a group of Objects, the interfaces are: <br>
+	<ul>
+		<li>java.util.Set</li>
+		<li>java.util.SortedSet</li>
+		<li>java.util.NavigableSet</li>
+		<li>java.util.Queue</li>
+		<li>java.util.concurrent.BlockingQueue</li>
+		<li>java.util.concurrent.TransferQueue</li>
+		<li>java.util.Deque</li>
+		<li>java.util.concurrent.BlockingDeque</li>
+	</ul>
+	<span class="label label-info"> CollectionFramework, fig 1.0</span>	<br>
+	<img src="assets/colection_framework.png" />
+	<br><br>
+	Como se ve en la fig 1.0, el padre de todos los collections es Iterable Interface y tiene los tres siguientes y básicos métodos:<br>
+	<ul>
+		<li style="font-weight: bold">public boolean hasNext();</li> regresa true si el operador tiene mas elementos.
+		<li style="font-weight: bold">public object next();</li> regresa el elemento actual y mueve el apuntador al siguiente elemento.
+		<li style="font-weight: bold">public void remove();</li> remueve el ultimo elemento regresado por el iterador. Raramente usado.
+	</ul>
+	<div class="titulo3">
+			Java Map <small>created 10/12/2018</small>
+	</div>
+	 Also common known as collections is the Map Interface<br>
+	We now take a look at the Map interface, one which oddly enough has no relation to the Collection interface. A 
+	Collection operates on one entity, while a Map operates on two: a unique key, e.g. a vehicle identification number, 
+	and an object related to the key, e.g. a car. To retrieve an object from a Map, you would normally use its key. Map is 
+	the root of quite a number of interfaces and classes, as shown below:<br>
+	<img src="./assets/map_interface.png" width="480"/><br>
+	<br>
+	
+	<br>
+	<div class="titulo3">
+		List vs Queue vs Set
+	</div>
+	<table class="table">
+    <thead>
+      <tr class="info">
+        <th>List</th>
+        <th>Queue</th>
+        <th>Set</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr >
+		<td>Sorted list, can store duplicate elements</td>
+		<td>Sorted list, can store duplicate elements, Implements FIFO. inserts at the beggining, removes at the end</td>
+		<td>Not sorted list, can't contain duplicate elements</td>
+      </tr>      
+    </tbody>
+  </table>
+	<br>
+	<div class="titulo3">
+		List Interface
+	</div>
+	<ul>
+		<li>void add(int index,Object element)</li>
+		<li>boolean addAll(int index,Collection c)</li>
+		<li>object get(int index)</li>
+		<li>object set(int index,Object element)</li>
+		<li>object remove(int index)</li>
+		<li>ListIterator listIterator()</li>
+		<li>ListIterator listIterator(int index)</li>
+	</ul><br>
+	<br>
+	<div class="titulo3">
+		Set Interface
+	</div>
+	Java HashSet class is used to create a collection that uses a hash table for storage. It inherits the AbstractSet class and implements Set interface.
+<br>
+The important points about Java HashSet class are:<br><br>
+
+HashSet stores the elements by using a mechanism called hashing.<br>
+HashSet contains unique elements only.<br>
+Difference between List and Set<br><br>
+
+List can contain duplicate elements whereas Set contains unique elements only.	<br>
+
+<br><br>
+There are several differences between HashMap and Hashtable in Java:
+
+Hashtable is synchronized, whereas HashMap is not. This makes HashMap better for non-threaded applications, as unsynchronized Objects typically perform better than synchronized ones.
+Hashtable does not allow null keys or values.  HashMap allows one null key and any number of null values.
+One of HashMap's subclasses is LinkedHashMap, so in the event that you'd want predictable iteration order (which is insertion order by default), you could easily swap out the HashMap for a LinkedHashMap. This wouldn't be as easy if you were using Hashtable.
+Since synchronization is not an issue for you, I'd recommend HashMap. If synchronization becomes an issue, you may also look at ConcurrentHashMap.
+
+<br>
+	
+	<div class="titulo3">
+		Java ArrayList vs LinkedList vs Vector
+	</div>
+	rrayList is implemented as a resizable array. As more elements are added to ArrayList, its size is increased dynamically. It's elements can be accessed directly by using the get and set methods, since ArrayList is essentially an array. LinkedList is implemented as a double linked list. Its performance on add and remove is better than Arraylist, but worse on get and set methods. Vector is similar with ArrayList, but it is synchronized
+	<br><br>
+	<table class="table">
+		<tr class="info">
+			<th width='50%'>ArrayList</th>
+			<th width='50%'>LinkedList</th>
+		</tr>
+		<tr class="active">
+			<th>implemented as a resizable array</th>
+			<th>Implemented as a double linked list. Its performance on add and remove is better than Arraylist, but worse on get and set methods</th>
+		</tr>
+		<tr class="active">
+			<th>insertion O(n)</th>
+			<th>insertion is O(1)</th>
+		</tr>
+		<tr class="active">
+			<th>Search is better, O(1)</th>
+			<th>Search go through the whole list, so, worst case is O(n)</th>
+		</tr>
+	</table>
+	Vector is almost the same as an arraylist, but is synchronized
+	<br>
+	<div class="titulo3">
+			Show Me The Code!!
+	</div>
+	<span class="label label-info"> Examples: </span><br>
+<pre>	
+var colores = mutableListOf<String>("blanco", "negro", "azul", "amarillo", "verde", "violeta", "gris", "cafe")
+colores.add("perla");
+
+var sortedColors = colores.sortedBy { expectedValue -> expectedValue.length; }
+
+for (color in sortedColors){
+	println("color : $color ")
+}
+
+//*****//
+//   Array.  it can be mutable or inmutable
+var myArray = arrayOf("one","two","three")
+</pre>
+<br>
+</div>
+
+
+

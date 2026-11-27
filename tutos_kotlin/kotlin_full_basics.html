@@ -1,0 +1,147 @@
+
+<div class="titulo2">
+	Kotlin Full RV comsuming RS with CR/Distpatchers, using MVVM and OP <small>created 13/06/2024</small>
+</div>
+<div class="tutos_contenido">
+	
+	<br>Primero que nada.. empezemos con dependencias y permissos en manifest<br><br>
+
+<span class="label label-info"> Maninfest permissions & dependencies</span>
+<pre>
+//In manifest file: 
+&ltuses-permission android:name="android.permission.INTERNET" /&gt;
+// in gradle module:
+....
+dependencies {
+
+	.....
+	val retrofitVersion = "2.11.0"  // optional to put a variable here
+
+	implementation ("com.squareup.retrofit2:retrofit:$retrofitVersion")
+	implementation("com.squareup.retrofit2:converter-gson:$retrofitVersion")
+	
+	//to use 
+	implementation ("androidx.lifecycle:lifecycle-viewmodel-ktx:2.2.0")
+	....
+}
+</pre> <br>
+Ahora veamos la estructura de archivos debe ser simple pero empaketada.<br>
+<ul>
+	<li>adapter : para el recyclerviewadapter</li>
+	<li>api : definimos aqui la interface requerida por retrofit. (tambien puede ponerse en el viewmodel)</li>
+	<li>model : las clases tipo pojo o data classes, mapeadas por gjson</li>
+	<li>viewmodel : todos los viewmodels van aqui</li>
+	<li>UI : aqui van todas las activity-fragments por que estamos usando el patron mvvvm</li>
+</ul>
+<br>
+
+Now lets jump into the activity class to fill the dots..<br>
+<span class="label label-info"> MainActivity.kt</span>
+<pre>
+class MainActivity : AppCompatActivity() {
+
+	var alDogs:ArrayList&lt;Dogs&gt; = ArrayList&lt;Dogs&gt;()
+
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		setContentView(R.layout.activity_main2) 
+
+		// Inicializamos el viewmodel
+		var viewModelActivity: MainActivityViewModel =
+			ViewModelProvider(this).get(MainActivityViewModel::class.java)
+
+		//solo lo usamos para iniciar el rest service.. puede omitirse.	
+		val btnStart = this.findViewById&lt;Button&gt;(R.id.btn_start)  //just for start the rest call
+		btnStart.setOnClickListener {
+			viewModelActivity.init()
+		}
+		
+		//el viewmodel obtendra el array de datos con un MutableLiveData del tipo que usara nuestro RV
+		viewModelActivity.alDogs.observe(this, Observer {
+			alDogs = it
+			initRecyclerView()
+		})
+
+	}
+
+	private fun initRecyclerView() {
+		val recyclerView = findViewById&lt;RecyclerView&gt;(R.id.rv_dogs)
+		recyclerView.layoutManager = LinearLayoutManager(this)
+		val adapter = RecyclerViewDogsAdapter(alDogs)
+		recyclerView.adapter = adapter
+
+	}
+}
+</pre> <br>
+
+Conectemos la vista al view model<br>
+<span class="label label-info"> ViewModel</span>
+<pre>
+class MainActivityViewModel: ViewModel() {
+
+	//en mainactivity tenemos: viewModelActivity.alDogs.observe(...)
+	var alDogs = MutableLiveData<ArrayList<Dogs>>()
+
+	//Funcion se manda llamar desde la MainActivity class
+	fun init(){
+
+		//clasica llamada a retrofit
+		val apiCall = Retrofit.Builder()
+			.baseUrl(Const.getBaseUrlDogs())
+			.addConverterFactory(GsonConverterFactory.create())
+			.build()
+			.create(ApiDogs::class.java)
+
+		//Elegimos un viewmodelscope por seguridad y lo lanzamos con el threadpool de jvm
+		viewModelScope.launch(Dispatchers.IO){
+			val response = apiCall.getRepoDogs(Const.getUrlResolve()).awaitResponse()
+			if (response.isSuccessful){
+				val dogsArray = response.body()
+
+				//sin esto da error por modificar el contenenido por otro hilo al ui thread
+				withContext(Dispatchers.Main){
+					// actualizamos el valor del alDogs que esta siendo observado.
+					alDogs.value = dogsArray
+				}
+			}
+		}
+	}
+}	
+
+//en otro paquete ponemos la interface requerida por retrofit:
+interface ApiDogs {
+
+    @GET
+    fun getRepoDogs(@Url url:String) : Call&lt;ArrayList&lt;Dogs&gt;&gt;
+
+}
+</pre><br>
+
+por ultimo veamos el recycler view adapter k mencionamos en nuestra main activity.<br>
+<span class="label label-info"> ViewModel</span>
+<pre>
+	class RecyclerViewDogsAdapter(private val dogs:ArrayList&lt;Dogs&gt;) : 
+		RecyclerView.Adapter&lt;RecyclerViewDogsAdapter.ViewHolder&gt;(){
+
+		override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+			val view = LayoutInflater.from(parent.context).inflate(R.layout.dog_layout,parent,false)
+			return ViewHolder(view)
+		}
+	
+		override fun getItemCount(): Int {
+			return dogs.size
+		}
+	
+		override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+			val dogText = dogs[position].title
+			holder.titleTextView.text = dogText
+		}
+		
+		inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view){
+			val titleTextView:TextView = view.findViewById(R.id.tv_dog_title)
+		}
+	}
+</pre>
+
+And as simple as that....  GG.<br> Happy Coding.
+</div>

@@ -1,0 +1,72 @@
+
+<div class="titulo2">
+	Kotlin Compose Testing  <small>created 10/01/2021 -> updated 23/06/2025</small>
+</div>
+<div class="tutos_contenido">
+	Basically, we will start by the official docs: <br>
+	<a href="https://developer.android.com/develop/ui/compose/testing">official android developer testing</a><br>
+	then move foward the dependencies:<br>
+	<ul>
+		<li>// Test rules and transitive dependencies:<br>
+			androidTestImplementation("androidx.compose.ui:ui-test-junit4:$compose_version") </li>
+		<li>// Needed for createComposeRule(), but not for createAndroidComposeRule&gt;YourActivity&lt;(): <br>
+			debugImplementation("androidx.compose.ui:ui-test-manifest:$compose_version")</li>
+	</ul> 
+	<br><br>
+	there are mainly two ways to add a compose test, ComposeTestRule and AndroidComposeTestRule, where the first 
+	is for a more general use of compose, for example a desktop application, and the second is more androd oriented.<br>
+	for example, if you're going to test an activity, use AndroidComposeTestRule, but if you're tesging a compose window 
+	you can use the ComposeTestrule.<br>
+	<br><br>
+
+	
+<span class="label label-info"> MyComposeTest.kt</span>
+<pre>
+class MyComposeTest {
+
+	@get:Rule val composeTestRule = createComposeRule()
+	// use createAndroidComposeRule<YourActivity>() if you need access to
+	// an activity
+
+	@Test
+	fun myTest() {
+		// Start the app
+		composeTestRule.setContent {
+			MyAppTheme {
+				MainScreen(uiState = fakeUiState, /*...*/)
+			}
+		}
+
+		composeTestRule.onNodeWithText("Continue").performClick()
+
+		composeTestRule.onNodeWithText("Welcome").assertIsDisplayed()
+	}
+}
+</pre> <br>
+
+Now lets jump into the activity class to fill the dots..<br>
+<span class="label label-info"> MainActivity.kt</span>
+<pre>
+@Composable
+fun greeting(context:MainActivity) {
+
+	val vm = ViewModelProvider(context).get(AppViewModel::class.java)
+
+	Column(modifier = Modifier.padding(45.dp)) {
+		Button(onClick = { 
+			vm.updateCont()  // el view model es el que contiene la variable tipo 'MutableState'
+		}, modifier = Modifier.fillMaxWidth()) {
+			Text("halo moto.. click me ")
+		}
+		Spacer(modifier = Modifier.height(10.dp))
+		Text(
+			text = "cont =  ${vm.getValue()}",  //esto sobrevive configuration changes
+		)
+	}
+}
+</pre> <br>
+last, here is the cheat sheet for compose<br><br>
+<img src="./assets/cheat_sheet.png" width="800" height="1100" alt="Description of the image">
+<br>
+and for the first time.. i wish not a happy coding.. but happy testing...<br>
+</div>

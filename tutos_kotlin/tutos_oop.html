@@ -1,0 +1,72 @@
+
+<div class="titulo2">
+    Object Oriented Programming <small>created 6/12/2018</small>
+</div>
+<div class="tutos_contenido">
+<div class="titulo3">
+    Concepts 
+</div>
+<ul>
+    <li><b>Class:</b> Signature used in the creation of implementations </li>
+    <li><b>Object:</b> Instance of a class </li>
+    <li><b>Inheritance:</b> Is the connection between a parent/child class, and that the child inherits all elements of its parent </li>
+    <li><b>Polymorphism:</b> Refers to the signature, an object can be represented/used in many forms, as long as it fulfill the signature </li>
+    <li><b>Abstraction:</b> Hide details and show only used funtionality, like when we are using some API's</li>
+    <li><b>Encapsulation:</b> Also refers to hide something in the class, but its more about protect the methods and variables from external modifications, like when we use getters/setters </li>
+    <li><b>Cohesion:</b> Refers to how specialized is a class/method, low-cohesion: checkemail, high-cohesion: getEmailAddress() </li>
+    <li><b>Coupling:</b> Refers to the dependencies of a class, all the new classes created in a class.</li>
+    <li><b>Synchronized:</b> Convert a variable or Method in a 'Thread Safe', by locking it's content until its no longer used by any thread </li>
+</ul>
+<br><br>
+<div class="titulo3">
+        Concurrency 
+    </div>
+<ul>
+    <li><b>Thread : </b> Is a class, but an specialized one, that represent a secuense of instructions to be executed
+    <li><b>Runnable : </b> Interface that a class can implement to behave as a Thread.</li>
+    <li><b>Handler(In Android): </b> 
+        It get registered with the thread that created, and has way to send information to its thread.<br>
+        Common methods are 'postDelayed(Runnable r), postDelayed(Runnable r, long timeDelay)'
+    </li>
+</ul>
+
+
+<br /><br />
+<div class="titulo3">
+(JAVA) Clase Generica. &ltT&gt
+</div>
+Definition, class or interface parametrized.  It help you create a method that can handle any input as parameter,
+it means it can handle int, or flots, or anything.<br>Let's see an example:<br>
+<pre>
+//Simple Class
+public class Box {
+private Object object;
+
+public void set(Object object) { this.object = object; }
+public Object get() { return object; }
+}
+
+//Class Generic Class
+
+public class Box&ltT&gt {
+// T stands for "Type"
+private T t;
+
+public void set(T t) { this.t = t; }
+public T get() { return t; }
+}
+
+//We can instanciate the class like this:
+Box&ltInteger&gt integerBox = new Box&lt&gt();
+    
+//Colecctions examples: 
+public interface Pair&ltK, V&gt {
+public K getKey();
+public V getValue();
+}
+</pre><br /><br>
+
+</div>
+
+
+

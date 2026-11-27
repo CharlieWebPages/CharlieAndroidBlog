@@ -1,0 +1,112 @@
+
+<div class="titulo2">
+    Flows <small>created 01/10/2023 =>updated 05/05/2024</small>
+</div>
+<div class="tutos_contenido">
+<div class="text">
+</div>
+Flows is about reactive programming.. its basic about being notified about any changes in the code and 
+sending them through a pipeline that potentially modifies them<br>
+A Flow is a Coroutien that can emit multiple values over a period of time.<br><br>
+The most simple is the StateFlow&lt;T&gt; (State and MutableState), observable data holder class, and allows UI 
+components to observe data changes automatically. And its lifecycle aware.<br>
+
+
+
+
+<br>
+live data vs flows: livedata is a data holder, that is lifecycle-aware. <br>
+flows is a reactive programing api, based in coroutines, that allow to work iwth async data streams. Its not 
+lifecycle aware by default.
+<br>
+The most simple one is StateFlow&lt;T&gt; usualmente usado conjuntamente con viewmodels.<br>
+-observable data holder class<br>
+-requires initial value to be passed to the constructor<br>
+-Allows UI components to observe data changes automatically<br>
+
+<pre>
+class  MainViewModel:ViewModel(){
+
+val countDownFlow = Flow&lt;Int&gt; { // this is a suspend function
+    val startingValue = 10;
+    var currentValue = startingValue
+    emit(startingValue)
+    while(currentValue>0){
+        delay(1000L)
+        currentValue--;
+        emit(currentValue)
+    }
+
+}
+
+init(){
+    collectFlow();
+}
+
+
+private fun collectFlow(){
+    viewModelScope.launch(){
+        countDownFlow.collect { time ->     //tambien puede ser collectLatest. la diferencia es k si no termina la funcion.. 
+                                            //y se emite un valor nuevo, se cancela la funcion y comienza con el nuevo
+            println("the current time is $time")
+        }
+    }   
+}
+}
+
+
+//in our MainActivity
+@Compose
+fun init(){
+val viewModel = viewModel&lt;MainViewModel&gt;()
+
+val num = viewModel.countDownFlow.collectAsState(initial = 10)
+
+Box(modifier = Modifier.fillMaxSize()){
+    Text(
+        text = num.value.toString()
+    )
+}
+}
+</pre>
+<br>
+El flow que manejamos aqui se denomina cold Flow -> countDownFlow no hara nada, hasta k no haya algun subscriber.
+<br> de manera opuesta un HotFlow emitira valores aunque no haya subscribers.
+<br>
+Flow operators:
+decides what happens with the emition of a flow
+<pre>
+private fun collectFlow(){
+viewModelScope.launch(){
+    countDownFlow
+    .filter { time ->
+        time%2 == 0  //returns a bolean y
+    }
+    .map{ time ->
+        time * time
+    }
+    .onEach { time ->
+            print("le hacemos cualqueir cosa.. ")
+    }
+    .collect { time ->     
+        println("the current time is $time")
+    }
+}   
+}
+
+//checeemos terminal operators.. instead of collect
+private fun collectFlow(){
+viewModelScope.launch(){
+    countDownFlow
+    .count { time ->       //este es el termina.
+        println("the current time is $time")
+    }
+}   
+}
+
+</pre>
+
+</div>
+
+
+

@@ -1,0 +1,87 @@
+
+<div class="titulo2">
+	Android 201
+</div>
+<div class="tutos_contenido">
+	<br>
+	Another module where we are going to re-visit some non so commond aspects of this OS.<br><br>
+	According to biology, Zygote : 'The initial cell formed when a new organism is produces'
+	<br>
+	And so it is the proccess ran by Android OS to launch an manage our activities:<br>
+	<img src="./assets/ss_zygote.png" width="480"/>
+	<br /><br/>
+	Sequence of system_server (or SystemServer) startup steps <br>
+	Source for the SystemServer is in:frameworks/base/services/java/com/android/server/SystemServer.java</br>
+
+	in the "ServerThread::run()" method, the following startup occurs:</br>
+<ul>
+	<li>LOG_BOOT_PROGRESS_SYSTEM_RUN is emitted</li>
+	<li>Lots of critical services are started:</li>
+	<li>Entropy Service</li>
+	<li>Power Manager</li>
+	<li>Activity Manager</li>
+	<li>Telephony Registry</li>
+	<li>Package Manager</li>
+	<li>Account Manager</li>
+	<li>Content Manager</li>
+	<li>System Content Providers</li>
+	<li>Battery Service</li>
+	<li>Hardware Service</li>
+	<li>Alarm Manager</li>
+	<li>Init Watchdog</li>
+	<li>Sensor Service</li>
+	<li>Window Manager</li>
+	<li>Additional services may be started as well</li>
+</ul>
+<br>
+<div class="titulo2">
+	Dalvik vs ART  let them fight!!!
+</div><br>
+Actually, not...  ART and Dalvik are compatible runtimes!! <br>
+<b>But, what is a runtime??</b><br>
+jejeje.. There is not a real definition of this, bc could refer to few things.. but we can see it as : <b>any library, framework or platform that our code runs on</b>
+<br></br>
+And to continue this weird definition, ART and Dalvik are compatible runtimes machine, that can convert java to dexcode, wich now converted to odex<br>
+.java -> .dex  -> .odex  (Where .odex its just optimized dex code)<br> And JVM can read and execute this code...<br>
+basically is in charge of compilation, garbage collection, profiling and debugging..<br><br><br>
+
+<div class="titulo2">
+	Memory!!!!  yehaaa and in spanish this means, i died!!  cool isnt??
+</div>
+<br>
+<span class="label label-info"> Remember to check for memory issues</span>
+<pre>
+	public void doSomethingMemoryIntensive() {
+
+		// Before doing something that requires a lot of memory,
+		// check whether the device is in a low memory state.
+		ActivityManager.MemoryInfo memoryInfo = getAvailableMemory();
+	
+		if (!memoryInfo.lowMemory) {
+			// Do memory intensive work.
+		}
+	}
+	
+	// Get a MemoryInfo object for the device's current memory status.
+	private ActivityManager.MemoryInfo getAvailableMemory() {
+		ActivityManager activityManager = (ActivityManager) this.getSystemService(ACTIVITY_SERVICE);
+		ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
+		activityManager.getMemoryInfo(memoryInfo);
+		return memoryInfo;
+	}	
+</pre>
+<br>
+Something most people ignores, that is very important is <b>Optimized Data Structures</b> Yes!! stop using collections directly: (HashMap im looking at you)<br>
+Google recomends: <br>
+<ul>
+	<li>Optimized containers: SparseArray, SparseBooleanArray & LongSparseArray. </li>
+	<li>Avoid Code Abstractions: Yes, a good programming practice but more costly (requires more ram, and CPU to be executed)</li>
+	<li>Use Protocol Buffer: WT... is that?..  Google's data interchange format, similar to JSONs</li>
+	<li>Avoid Memory Churn: avoid creating objects in a loop, for example, so we dont force GC to run</li>
+	<li>Reduce APK size: Yes.. you can get improvements by deleting those png files that are no longer in use</li>
+	<li>Dependency Injection with Dagger2 or Hilt: Google emphasis do not use any Reflection framework, but i guess this is for security more than anything else  </li>
+</ul>
+
+<br><br><br><br>
+Happy Coding!
+<br>

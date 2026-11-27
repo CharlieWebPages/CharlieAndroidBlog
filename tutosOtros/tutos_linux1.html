@@ -1,0 +1,110 @@
+
+<div class="titulo2">
+    Linux 101: Este tutorial no tiene repositorio!
+</div>
+<div class="tutos_contenido">
+    
+<p class="tituloSimple2"> Linea de Comandos</p>
+Lo primero a ver en linux es linea de comandos.. se abre y se ve <span>$ 'para usuarios' o # 'para root'</span>
+<br>Despues veamos la lista de comandos basicos:<br>
+<ul>
+    <li>whoami -> despliega con quien estamos registrados </li>
+    <li>pwd -> print working directory </li>
+    <li>cd -> mover al directorio ..</li>
+    <li>ls -> list files-> ls -a -> muestra archivos o carpetas que inicien con '.'  
+    <span>en linux todos los archivos-carpetas que inician con un '.' son archivos ocultos</span>
+    </li>
+    <li>man [] -> manual de cualqueir comando que se pida</li>
+    <li>rm -> borra un directorio, rm -r -> borra un directorio recursivammente, borrando tambien su contenido</li>
+    <li>echo "hi" -> despliega 'hi' en consola</li>
+    <li>echo "hi" > archivo.txt -> el caracter '>' es para escribir en un archivo cualquier output, y reescribe si ya existe</li>
+    <li>echo "hi" >> archivo.txt -> el simbolo '>>' es para lo mismo, pero no lo reescribe si ya existe, lo agrega al final del archivo</li>
+    <li>cat -> muestra el conenido de un archivo</li>
+    <li>history -> muestra los comandos usados recientemente</li>
+    <li>updatedb -> usado conjuntamente con locate, para encontrar archivos segun la db local los tiene indexsados</li>
+    <li>locate vs find -> ambos buscan un archivo, pero locate se basa en la db actual y find recorre todos los archivos en tiempo real</li>
+    <li>su root -> cambia a usuario root</li>
+    <li>passwd -> para cambiar la contrasenya del usuario actual</li>
+    <li>adduser mario ->agrega al usuario mario</li>
+    <li>userdel mario ->borra al usuario mario</li>
+    <li>cp -> copia un archivo, ejemplo $cp myfile.txt ../copiedFile.txt</li>
+    <li>mv -> mueve un archivo, similar, tambien usado para renombrar archivos.</li>
+    <li>chmod xyz -> Cambiar permisos, por ejemplo '$chmod -x myfile.sh' permite ejecutar el archivo</li>
+</ul>
+
+Ahora veamos un poco las carpetas en linux
+<ul>
+    <li>/etc/passwd -> es un archivo que contiene a todos los usuarios en el sistema (y servicios)</li>
+    <li>/etc/shadow -> contiene las contrasenyas cifradas de los usuarios</li>
+    <li>comando1 & comando2 -> se ejecutan ambos comandos al mismo tiempo,</li>
+    <li>comando1 && comando2 -> ejecutan 1 y si sale bien, ejecuta 2</li>
+    <li>comando2 2>/deb/null -> los errores del comando2, ponlos en el archivo temporal null.. se desechara</li>
+    <li>command | xclip -> lanza el resultado del comando al clipboard</li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+</ul>
+<br>
+En linux todas las carpetas con tienen los elementos '.' y '..' donde uno hace referiencia al directorio actual
+y el otro al directorio anterior
+<br>
+<br>
+<p class="tituloSimple2"> Batch scriptin</p>
+Suena complicado, pero solo hay que <br>*crear un archivo nuevo. <br>
+* En primera linea indicamos al OS que sera un script con el texto: '#!/bin/bash'<br>
+* Se le agregan permisos de ejecucion.<br>
+* Se pone cualquier script deseado y listo <br>
+* Se ejecuta con un ./myScript.sh <br><br><br>
+
+
+<br>
+Continuara....... <br>
+<br>
+Puertos: numero para identificar un servicio especifico o aplicacion
+Direccion ip: seria como la direccion de un edificio y el puerto seria como el departamento.
+puertos mas conocidos: puerto 80 -> http, 443 ->https, 22-> ssh, 3389 ->remote desktop protocol
+puertos utp y tcp.
+
+Puerto TCP -> Transmission control protocol 
+protocolo de comunicacion confiable y orientado -> web, email y transferencia de datos.
+
+UDP (user datagram protocol)
+
+toosl kali linux
+
+forma de escanear un puerto :
+/dev/tcp/-direccionwebaescanear-/-puerto 2>dev/null
+<br>
+
+hacer un scrip en linux:
+<br>
+un archivo de texto con extencion .sh, y primera linea debe ser #!/bin/bash
+<br></br>
+<pre>
+#!/bin/bash
+
+echo "ingresa la letra 'a','b','c"
+read letra
+
+if [ $letra == "a" ]
+then
+        echo "ingresaste a"
+elif [ $letra == "b" ]
+then
+        echo "ingresaste b"
+else 
+        echo "ingresaste otra letra"
+fi
+</pre>
+
+<br>
+
+
+
+
+
+
+

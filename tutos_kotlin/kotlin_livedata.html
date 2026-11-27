@@ -1,0 +1,136 @@
+
+<style>
+    iframe {
+        width: 100%;
+        height: 600px; /* Adjust height as needed */
+        border: none;
+    }
+</style>
+
+<div class="titulo2">
+	Kotlin livedata with compose <small>updated  25/12/2024</small>
+</div>
+<div class="tutos_contenido">
+    Update.... there are 2 ways, with viewmodelprovider and with viewModel() directly.. <br>
+    We are going to try the second one, that is build for compose, the other works on xml layouts, <br>
+The idea its the same.:<br>
+    <ul>
+        <li>Create a view model, and a variable of whatever type val _cont = MutableLiveData&gt;Int&lt;(0)</li>
+        you can modify this wherever you want.
+        <li>In your ui, get an instance of the view model, and then observe it as state</li>
+    </ul>
+So.. whenever this variable gets modified, it will be updated into the ui<br><br>
+<pre>
+    @Composable  //the main activity (UI)
+    fun Greeting(name: String, modifier: Modifier = Modifier) {
+        val vm : MyViewModel = viewModel()
+        val cont by vm._cont.observeAsState(0)
+    
+        Column (modifier = Modifier
+            .fillMaxSize()
+            .padding(30.dp)) {
+            Button(onClick = {
+                vm.increaseCont()
+            }) {
+                Text("click me")
+            }
+            Spacer(modifier = Modifier.height(20.dp))
+            Text("value : "+cont)
+    
+        }
+    }
+    
+    //viewmodel  MyViewModel.kt 
+    class MyViewModel:ViewModel() {
+    
+        val _cont = MutableLiveData&gt;Int&lt;(0)
+    
+       fun increaseCont(){
+           _cont.value = _cont.value!! + 1
+       }
+    
+    }
+</pre>
+
+</div>
+
+<div class="titulo2">
+	Kotlin livedata with xml <small>created 18/04/2024</small>
+</div>
+<div class="tutos_contenido">
+	Live data its an observable data holder class..  Its lifecycle-aware. <br>
+	Steps to add LiveData into our code: <br>
+	<ul>
+		<li>create an instance of LiveData </li>
+		<li>create an observer observer object, overwritten the onChanged() method</li>
+		<li>Attach the observer to the liveData object with observe() method</li>
+	</ul>
+	<br><br>
+	<span class="label label-info">show me the code...</span>
+	<pre>
+//in Activity's oncreate() we call init()
+
+fun init(){
+
+	val tv:TextView = findViewById(R.id.tv_hello)
+	var viewModel = ViewModelProvider(this).get(MyViewModel::class.java)
+	viewModel.startTimer()
+
+	viewModel.seconds().observe(this, Observer {
+		tv.text = it.toString()
+	})
+
+	var dataObserver = Observer&lt;String&gt; {
+			tv.text = viewModel.seconds().toString()
+	}
+
+}
+
+//And our view model class
+class MyViewModel : ViewModel() {
+
+    lateinit var timer: CountDownTimer
+    private val _seconds = MutableLiveData&lt;Int&gt;()
+
+    //es igual que   val seconds:LiveData&lt;Int&gt;()
+    //                       get()=_seconds
+    fun seconds():LiveData&lt;Int>{
+        return _seconds
+    }
+
+
+    fun startTimer(){
+        timer = object: CountDownTimer(10000,10000){
+
+            override fun onTick(millisUntilFinished: Long) {
+                Log.d("zzzz", "onTick: ")
+                val time = millisUntilFinished/1000
+                _seconds.value = time.toInt()
+            }
+
+            override fun onFinish() {
+                Log.d("zzzz", "onFinish: ")
+                timer.cancel()
+            }
+
+        }.start()
+
+    }
+
+    fun stopTimer(){
+        timer.cancel()
+    }
+
+}
+	</pre>
+	<br>
+
+<br>
+
+
+<div id="codigo">
+
+</div>
+
+
+</div>

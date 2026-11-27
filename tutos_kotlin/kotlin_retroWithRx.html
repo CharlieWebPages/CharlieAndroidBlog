@@ -1,0 +1,90 @@
+
+<div class="titulo2">
+	Kotlin Retrofit With RxJava <small>created 05/04/2022</small>
+</div>
+<div class="tutos_contenido">
+	Let's jump into dependencies... <br>
+	<span class="label label-info"> Dependencies / Permissions</span>
+	<pre>
+//Permissions in Manifest file:
+&lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+
+//rxjava & retrofit
+implementation 'com.squareup.retrofit2:adapter-rxjava2:2.3.0'
+implementation 'com.squareup.retrofit2:converter-gson:2.3.0'
+implementation 'io.reactivex.rxjava2:rxjava:2.1.14'
+implementation 'io.reactivex.rxjava2:rxandroid:2.0.2'
+implementation 'io.reactivex:rxandroid:1.2.1'</pre> <br>
+
+Now.. here is the activity.. we are not showing the model.<br>
+<span class="label label-info"> MainActivity</span>
+<pre>
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.http.GET
+import retrofit2.http.Url
+import rx.Single
+import rx.android.schedulers.AndroidSchedulers
+import rx.schedulers.Schedulers
+import java.io.IOException
+
+class MainActivity : AppCompatActivity() {
+	private val TAG = "zzzz"
+	interface ApiCall{
+		@GET
+		fun getModel(@Url url:String):Call&lt;User&gt;
+	}
+
+	var bag = CompositeDisposable()
+	var retrofit = Retrofit.Builder()
+		.baseUrl("https://jsonplaceholder.typicode.com/") 
+		.addConverterFactory(GsonConverterFactory.create())  
+		.build();
+
+	override fun onCreate(savedInstanceState: Bundle?) {
+		super.onCreate(savedInstanceState)
+		setContentView(R.layout.activity_main)
+	}
+
+	private fun initCall():Single&lt;User&gt; {
+		var service = this.retrofit.create(ApiCall::class.java)
+		return Single.create&lt;User&gt; { observer-&gt;
+			service.getModel("todos/1").enqueue(object : Callback&lt;User&gt;{
+				override fun onResponse(call: Call&lt;User&gt;, response: Response&lt;User&gt;) {
+					Log.d(TAG, "onResponse title: "+response.body()?.title)
+					observer.onSuccess(response?.body())
+				}
+
+				override fun onFailure(call: Call&lt;User&gt;, t: Throwable) {
+					observer.onError(IOException("failed something..."))
+				}
+			})
+		}
+	}
+
+	override fun onDestroy() {
+		super.onDestroy()
+		bag.clear()
+	}
+
+	fun btnStartServiceClicked(view: View) {
+		findViewById&lt;TextView&gt;(R.id.tv_title).text = ""
+
+		initCall().observeOn(AndroidSchedulers.mainThread())
+			.subscribeOn(Schedulers.io())
+			.subscribe({ user -&gt;
+				findViewById&lt;TextView&gt;(R.id.tv_title).text = user.title
+			}, {error -&gt;
+				findViewById&lt;TextView&gt;(R.id.tv_title).text = "error loading title:"+error.message
+			} )
+	}
+}
+</pre> <br>
+
+<br>
+
+And that's all....  GG.<br> Happy Coding.
+</div>

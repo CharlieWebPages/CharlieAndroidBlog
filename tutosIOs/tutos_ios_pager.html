@@ -1,0 +1,78 @@
+
+<div class="titulo2">
+	PAGER: Descarga el proyecto <a href="https://github.com/ArturoVillela/JsonEnAndroid">aquí</a>
+</div>
+<div class="tutos_contenido">
+	La manera de hacer un pager en IOs consiste en combinar dos componentes, ScrollView + PageControl.
+	<br />
+	Primero copiaremos tres imagenes a nuestro folder de Assets:
+	<br>
+	<img src="./assets/ios_ss_pager1.png" width="480"/>
+	<br />
+	Despues, en nuestro storyboard, arrastraremos un ScrollView y un pager como se muestra en la figura siguiente:
+	<br>
+	<img src="./assets/ios_ss_pager2.png" width="480"/>
+	<br />
+	(Asegurate que el atribute editor esta igual que en la fotografia)<br>
+	*Crea un delegate conection al ViewController:
+	<br>
+	<img src="./assets/ios_ss_pager3.png" width="480"/>
+	<br />
+	*Ahora crea los outlets de conexion del scroll y del page control.<br>
+	y nuestro codigo quedaria asi:
+<br/>
+<span class="label label-info"> ViewController </span>
+<pre>
+import UIKit
+
+class ViewController: UIViewController, UIScrollViewDelegate {
+
+    @IBOutlet var scrollView: UIScrollView!
+    @IBOutlet var pageControl: UIPageControl!
+    
+    var currentPage = 0
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        self.scrollView.frame = CGRectMake(0, 0, self.view.frame.width, self.scrollView.frame.size.height)
+        
+        let scrollViewWidth:CGFloat = self.scrollView.frame.width
+        let scrollViewHeight:CGFloat = self.scrollView.frame.height
+        
+        let imgOne = UIImageView(frame: CGRectMake(0, 0,scrollViewWidth, scrollViewHeight))
+        imgOne.image = UIImage(named: "logo1")
+        let imgTwo = UIImageView(frame: CGRectMake(scrollViewWidth, 0,scrollViewWidth, scrollViewHeight))
+        imgTwo.image = UIImage(named: "logo2")
+        let imgThree = UIImageView(frame: CGRectMake(scrollViewWidth*2, 0,scrollViewWidth, scrollViewHeight))
+        imgThree.image = UIImage(named: "logo3")
+        
+        self.scrollView.addSubview(imgOne)
+        self.scrollView.addSubview(imgTwo)
+        self.scrollView.addSubview(imgThree)
+        
+        self.scrollView.contentSize = CGSizeMake(self.scrollView.frame.width * 3, self.scrollView.frame.height)
+        self.scrollView.delegate = self
+        self.pageControl.currentPage = 0
+    }
+    
+    func scrollViewDidEndDecelerating(scrollView: UIScrollView){
+        // Test the offset and calculate the current page after scrolling ends
+        let pageWidth:CGFloat = CGRectGetWidth(scrollView.frame)
+        let currentPageCGF:CGFloat = floor((scrollView.contentOffset.x-pageWidth/2)/pageWidth)+1
+        
+        self.currentPage = Int(currentPageCGF)
+        // Change the indicator
+        
+        self.pageControl.currentPage = Int(currentPage);
+
+    }
+
+}
+	
+</pre>	
+	
+
+
+</div>
+

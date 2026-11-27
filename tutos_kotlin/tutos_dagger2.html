@@ -1,0 +1,51 @@
+
+<div class="titulo2">
+    dagger 2
+</div>
+<div class="tutos_contenido">
+    Primero las dependencias:
+    <br>
+    
+<pre>
+    //in gradle modulo
+    plugins {
+        alias(libs.plugins.android.application)
+        ....
+        id("kotlin-kapt")
+    }
+
+    dependencies {
+        ....
+        implementation(libs.androidx.core.ktx)
+    
+        implementation(libs.dagger)
+        kapt(libs.dagger.compiler)
+        ...
+    }  
+    
+    //in libs.version.toml
+    [versions]
+agp = "8.7.3"
+...
+dagger = "2.50"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+...
+dagger = { group = "com.google.dagger", name = "dagger", version.ref = "dagger" }
+dagger-compiler = { group = "com.google.dagger", name = "dagger-compiler", version.ref = "dagger" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin_v" }
+</pre>
+    <br>
+    
+
+
+</div>
+
+
+

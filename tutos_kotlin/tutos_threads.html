@@ -1,0 +1,55 @@
+
+<div class="titulo2">
+	Threads <small>created 30/11/2018</small>
+</div>
+<div class="tutos_contenido">
+    A thread is actually a lightweight process. Unlike many other computer languages, Java provides built-in support 
+    for multithreaded programming. A multithreaded program contains two or more parts that can run concurrently. Each 
+    part of such a program is called thread and each thread defines a separate path of execution. Thus, multithreading 
+    is a specialized form of multitasking.<br>
+<span class="label label-info"> Java Thread with Runnable </span><br>
+<pre>
+public class RunnableDemo implements Runnable {
+    @Override
+    public void run() {
+        System.out.println("hellow world from runnable...");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        RunnableDemo runnableDemo = new RunnableDemo();
+        Thread tr = new Thread(runnableDemo);
+        tr.start();
+    }
+}
+</pre><br>
+<span class="label label-info"> Kotlin Thread with Runnable </span><br>
+<pre>
+import kotling.MyClass
+
+fun main(args: Array&gt;String&lg;) {
+
+    var myRunnable = MyClass()
+    var myThread = Thread(myRunnable)
+
+    println("curren threan in main : ${Thread.currentThread().name}")
+    myThread.start()
+}
+
+
+//and myRunnable Class
+
+class MyClass: Runnable{
+    
+    override fun run() {
+        println("running in thread : ${Thread.currentThread().name}")
+    }
+    
+}
+</pre><br>
+So, its very straight forward.  Its almost the same.
+
+
+</div>
+

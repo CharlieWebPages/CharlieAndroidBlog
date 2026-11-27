@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Charlie's Personal WebPage 2</title>
+
+</head>
+
+<body style="background-color:#e6e6e6;">
+
+	<script>
+		document.querySelectorAll('.copy-btn').forEach(btn => {
+		  btn.addEventListener('click', () => {
+			const code = btn.nextElementSibling.innerText
+			navigator.clipboard.writeText(code)
+			btn.innerText = 'Copied!'
+			setTimeout(() => btn.innerText = 'Copy', 1200)
+		  })
+		})
+	  </script>
+
+    <script src="./js/jquery.js"></script>  
+	<script src="./js/bootstrap.min.js"></script>  
+	 <script src="./js/AndroidTutosObjects.js"></script>
+	<script src="./js/AndroidTutosList.js"></script> 
+	<script src="./js/myjsUINav.js"></script>
+	<script src="./js/myjsContentManager.js"></script>
+
+
+	<link rel="stylesheet" type="text/css" href="css/bootstrap.min.css"> 
+	<link rel="stylesheet" type="text/css" href="css/charlitoBS.css">
+
+	
+	<div class="container" style="margin-top:15px">
+		<nav class="navbar navbar-inverse">
+			<div class="container-fluid">
+				<div class="navbar-header">
+					<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+						<span class="icon-bar"> </span>
+						<span class="icon-bar"> </span>
+						<span class="icon-bar"></span>
+					</button>
+				</div>
+			</div> -->
+
+			<!-- AKI VAN LAS PESTANYAS DE NAVEGACION.--><!-- AKI VAN LAS PESTANYAS DE NAVEGACION.--><!-- AKI VAN LAS PESTANYAS DE NAVEGACION.-->
+			<div class="collapse navbar-collapse" id="myNavbar">
+					<ul class="nav nav-tabs navbar-inverse">
+						<li id="btnMenuInicio" class="active btn_menu"><a href="#">Home</a></li>
+						<li id="btnMenuAndroid" class="dropdown btn_menu">
+							<a class="dropdown-toggle" data-toggle="dropdown" href="#">Android<b class="caret"></b></a>
+							<ul class="dropdown-menu">
+								<li id="tutAndroid" class="subBtnAndroid"><a href="#">Android OS</a></li>
+								<li id="tutAndroid201" class="subBtnAndroid"><a href="#">Android 201</a></li>
+								<li id="tutAndroidIQ" class="subBtnAndroid"><a href="#">Interview Questions</a></li>
+								<li id="tutosAndroidIDE" class="subBtnAndroid"><a href="#">AndroidStudio</a></li>
+								<li id="tutAndroidApis" class="subBtnAndroid"><a href="#">Android API's</a></li>
+								<li id="tutos_nkd" class="subBtnAndroid"><a href="#">Android NDK</a></li>
+								<li id="tut_gradle" class="subBtnAndroid"><a href="#">Gradle</a></li>
+								<li id="tut_androidAll" class="subBtnAndroid"><a href="#">Development</a></li>
+								<li class="divider">|</li>
+								<li>Coming soon:</li>
+								<li>Reverse Engineer</li>
+							</ul>
+						</li>
+						<li id="btnMenuKotlin" class="dropdown btn_menu">
+							<a class="dropdown-toggle" data-toggle="dropdown" href="#">Java/Kotlin<b class="caret"></b></a>
+							<ul class="dropdown-menu">
+								<li id="tutsKotlinIntro" class="subBtnKotlin"><a href="#">Introduction Kotlin</a></li>
+								<li id="tutsRetrofitWithCorutinas" class="subBtnKotlin"><a href="#">Retrofit with Corutines</a></li>
+								<li id="tutsRetrofitWithRxJava" class="subBtnKotlin"><a href="#">Retrofit with RxJava</a></li>
+								<li id="tutsRefernceProyect" class="subBtnKotlin"><a href="#">Full Project Reference</a></li>
+								<li id="tutsLiveData" class="subBtnKotlin"><a href="#">LiveData</a></li>
+								<li id="tutsRecycleview" class="subBtnKotlin"><a href="#">RecyclerView</a></li>
+								<li id="tutsMVVMKotlin" class="subBtnKotlin"><a href="#">MVVM</a></li>
+								<li id="tutosDagger2" class="subBtnKotlin" href="#"><a href="#">Dagger2</a></li>
+								<li id="tutsKJPOO" class="subBtnKotlin"><a href="#">POO</a></li>
+								<li id="tutosKolections" class="subBtnKotlin"><a href="#">Structures/Collections</a></li>
+								<li id="tutosKJThreads" class="subBtnKotlin"><a href="#">Threads</a></li>
+								<li id="tutosKJLamdas" class="subBtnKotlin" href="#"><a href="#">Lambdas</a></li>
+								<li id="tutosKJComposables" class="subBtnKotlin" href="#"><a href="#">Composables</a></li>
+								<li id="tutosKJFlows" class="subBtnKotlin" href="#"><a href="#">Flows</a></li>
+								<li id="tutosKLHilt" class="subBtnKotlin" href="#"><a href="#">Hilt</a></li>
+								<li id="tutos_testing" class="subBtnKotlin"><a href="#">Android Compose Testing</a></li>
+								<li> 
+									Composables2: <ul class="dropdown-menu">dropdown-menu</ul>	
+										<li>layouts basics</li>
+										<li>states</li>
+										<li>animation</li>
+								</li> 
+								<li id="tutosKJNavigator" class="subBtnKotlin" href="#"><a href="#">Navigator</a></li>
+							</ul>
+						</li>
+						<li id="btnMenuIos" class="dropdown btn_menu">
+							<a class="dropdown-toggle" data-toggle="dropdown" href="#">iOS/Swift4.0<b class="caret"></b></a>
+							<ul class="dropdown-menu">
+								<li id="tutsIosIntroSwift" class="subBtnIos"><a href="#">Introduction Swift 4.0</a></li>
+								<li id="tutsIosPager" class="subBtnIos"><a href="#">Pager</a></li>
+								<li id="tutsIosTableView" class="subBtnIos"><a href="#">TableView</a></li>
+								<li id="tutsIosCalculadora" class="subBtnIos"><a href="#">Calculadora</a></li>
+								<li id="tutos_ios_autolayoutpercent" class="subBtnIos"><a href="#">AutoLayouts Ajustables</a></li>
+								<li class="divider"></li>
+							</ul>
+						</li>
+						<li id="btnMenuFlutter" class="dropdown btn_menu">
+							<a class="dropdown-toggle" data-toggle="dropdown" href="#">Flutter/React<b class="caret"></b></a>
+							<ul class="dropdown-menu">
+								<li id="tutsFlutter" class="subBtnFlutter"><a href="#">Flutter 101</a></li>
+								<li id="tutsFlutter2" class="subBtnFlutter"><a href="#">Flutter 201</a></li>
+								<li id="tutsDart" class="subBtnFlutter"><a href="#">DartBasic</a></li>
+								<li id="tutsDart2" class="subBtnFlutter"><a href="#">Dart Ex.</a></li>
+								<li id="tutsReact101" class="subBtnFlutter"><a href="#">React 101</a></li>
+								<li id="tutsTypeScript" class="subBtnFlutter"><a href="#">TypeScript 101</a></li>
+							</ul>
+						</li>
+						<li id="btnMenuTutosNode" class="dropdown btn_menu">
+							<a class="dropdown-toggle" data-toggle="dropdown" href="#">Node/Js<b class="caret"></b></a>
+							<ul class="dropdown-menu">
+								<li id="tutosnodeHolaMundo" class="subBtnTutosNode" href="#"><a href="#">Intro Node.js</a></li>
+								<li id="tutosnodeWS" class="subBtnTutosNode" href="#"><a href="#">WS con NodeJS</a></li>
+								<li id="tutosMaqetacion" class="subBtnTutosNode" href="#"><a href="#">Maquetacion Web</a></li>
+								<li id="tutosBootstrap" class="subBtnTutosNode" href="#"><a href="#">BootsTrap 101</a></li>
+								<li class="divider"></li>
+								<li class="fondoSeparadorMenu">Proximos tutos:</li>
+								<li id="tutosBootstrap" class="subBtnTutosNode" href="#"><a href="#">BootsTrap 101</a></li>
+								<li href="#"><a href="#">Servlets &amp; JSP con Tomcat</a></li>
+								<li href="#"><a href="#">Hola Mundo con Spring/Tomcat</a></li>
+							</ul>
+						</li>
+						<li id="btnMenuTutosJava" class="dropdown btn_menu">
+							<a class="dropdown-toggle" data-toggle="dropdown" href="#">Others<b class="caret"></b></a>
+							<ul class="dropdown-menu">
+								<li id="tutosMetodologiasAgiles" class="subBtnTutosPOO" href="#"><a href="#">Metodologías Ágiles</a></li>
+								<li id="tutosScrum" class="subBtnTutosPOO" href="#"><a href="#">Certification Scrum Guide</a></li>
+								<li id="tutosDesignPatterns" class="subBtnTutosPOO" href="#"><a href="#">DesignPatters/Soft Life Cycle</a></li>
+								<li id="tutsOtrosGit" class="subBtnTutosPOO" href="#"><a href="#">Git</a></li>
+								<li id="tutsOtrosWebMaquetacion" class="subBtnTutosPOO" href="#"><a href="#">maquetacion web</a></li>
+								<li id="tutsOtrosGoDot" class="subBtnTutosPOO" href="#"><a href="#">GoDot</a></li>
+								<li id="tutsOtrosLinux" class="subBtnTutosPOO" href="#"><a href="#">Linux 101</a></li>
+								<li class="divider"></li>
+								<li id="tutosDesignPatterns" class="subBtnTutosPOO" href="#"><a href="#">OAuth 2.0</a></li>
+								
+							</ul>
+						</li>
+						<li id="btnMenuChallenge" class="dropdown btn_menu">
+							<a class="dropdown-toggle" data-toggle="dropdown" href="#">Snippets/Challenges<b class="caret"></b></a>
+							<ul class="dropdown-menu">
+								<li id="snippets_cc" class="subBtnChallenge"><a href="#">100 Code Challenges</a></li>
+								<li id="snippets_ld" class="subBtnChallenge"><a href="#">LiveData</a></li>
+								<li id="sdnippets_mvvm" class="subBtnChallenge"><a href="#">mvvm</a></li>
+								<li id="snippets_fullproy" class="subBtnChallenge"><a href="#">mvvm-compose-ld</a></li>
+								<li id="snippets_ws" class="subBtnChallenge"><a href="#">mock_rest_service</a></li>
+								<li id="snippets_compose" class="subBtnChallenge"><a href="#">Compose Snippets</a></li>
+								<li id="snippets_testing" class="subBtnChallenge"><a href="#">Selenium</a></li>
+							</ul>
+						</li>
+						<li id="btnMenuContacto" class="btn_menu"><a href="#">Contact Me</a></li>
+					</ul>
+			</div> 
+		</nav>
+
+		<!-- AKI VAN LAS PESTANYAS DE NAVEGACION.-->
+		<div class="row">
+			<div class="col-sm-9">
+				<div id="main_info" class="panel panel-default" style="padding-left:10px; padding-right: 10px; padding-top:10px; ">
+
+
+				</div>
+
+				<!-- Aki va la informacion real -->
+				</div> 
+			<div class="col-sm-3">
+				<div class="panel panel-default">
+					<div class="panel-heading tituloSimple1">
+						Google play
+					</div>
+					<div class="panel-body">
+						<a href="https://play.google.com/store/apps/details?id=charlieandroidblog.esy.es.transportepublicodf" class="liga1"><img
+							 src="assets/icon_link2.png" width="10" height="10" /> Transporte Público DF</a>
+						<a href="https://play.google.com/store/apps/details?id=charlieandroidblog.esy.es.notas" class="liga1"><img src="assets/icon_link2.png"
+							 width="10" height="10" /> Notas Simples</a>
+						<a href="https://play.google.com/store/apps/details?id=metronomo.charlieapps.com.metronomo&hl=en" class="liga1"><img
+							 src="assets/icon_link2.png" width="10" height="10" /> Metrónomo</a>
+						<a href="https://play.google.com/store/apps/details?id=com.charlie.torresdehanoi" class="liga1"><img src="assets/icon_link2.png"
+							 width="10" height="10" /> Torres de Hanoí</a>
+						<a href="https://play.google.com/store/apps/details?id=charlieapps.com.lampara" class="liga1"><img src="assets/icon_link2.png"
+							 width="10" height="10" /> Linterna</a>
+						<a href="https://play.google.com/store/apps/details?id=charlieandroidblog.esy.es.brujulasimple" class="liga1"><img
+							 src="assets/icon_link2.png" width="10" height="10" /> Brújula</a>
+						<a href="https://play.google.com/store/apps/details?id=charlieandroidblog.esy.es.superbuscaminas&hl=en" class="liga1"><img
+							 src="assets/icon_link2.png" width="10" height="10" /> Buscaminas</a>
+					</div>
+				</div>
+				<div class="panel panel-default">
+					<div class="panel-heading tituloSimple1">
+						Links & tutos
+					</div>
+					<div class="panel-body ">
+						<a href="https://play.google.com/apps/publish/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Developer Console</a>
+						<a href="https://tinywow.com/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Tiny wow</a>
+						<a href="https://playclassic.games/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Clasic Games</a>
+						<a href="https://lacartoons.com/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Old Cartoons</a>
+						<a href="https://www.photopea.com/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Free photoshop alike</a>
+						<a href="http://android-developers.blogspot.mx/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" />
+							Android Blog Oficial</a>							
+						<a href="https://cardbiss.com/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" />
+							Cardbiss tutos</a>
+						<a href="http://www.tutorialspoint.com/android/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" />
+							Tutorialspoint tutos</a>
+						<a href="https://garticphone.com/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Games for work teams</a>
+						<a href="https://www.workaway.info/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Work Away</a>
+						<a href="https://es.ifixit.com/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> u fix it</a>
+						<a href="https://es.khanacademy.org/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Khan Academy</a>	
+						<a href="https://aprende.org/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Aprende.org</a>	
+						<a href="https://learn-anything.xyz/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Learn Anything</a>	
+						<a href="https://www.classcentral.com/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Class central</a>
+						<a href="https://fonts.google.com/icons" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Icons Google</a>
+						<a href="/tv/links.html" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" />links_4googletv</a>	
+
+						
+					</div>
+				</div>
+				
+				<div class="panel panel-default">
+					<div class="panel-heading tituloSimple1">
+						Utilities
+					</div>
+					<div class="panel-body">
+						<a href="https://freesound.org/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Sonidos</a>
+						<a href="https://roadmap.sh/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Dev RoadMaps</a>
+						<a href="http://www.vectorizados.com/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" />
+							Vectors</a>
+						<a href="http://es.all-free-download.com/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" />
+							Images</a>
+						<a href="http://www.jsonschema2pojo.org/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" />
+							JSON to POJOs</a>
+						<a href="https://trello.com" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" /> Online
+							Organizer </a>
+						<a href="https://romannurik.github.io/AndroidAssetStudio/icons-launcher.html" class="liga1"><img src="assets/icon_link2.png"
+							 width="10" height="10" /> Icon Generator</a>
+						<a href="http://www.elmaquetadorweb.com/" class="liga1"><img src="assets/icon_link2.png" width="10" height="10" />
+							html/css snippets</a>
+					</div>
+				</div>
+				<div id="test widget">
+					<iframe src="https://ex-rate.com/widget/?c=USDEURJPYGBPAUDCADMXN&s=454c5effffffff6224" style="width:100%;border:0;height:265px"></iframe><a href="https://ex-rate.com/" style="display: block;text-align: right;font-size: .8em;margin-top: .5em;" target="_blank">Currency Calculator: Exchange Rates for Today</a>
+
+				</div>
+				<div id="div_hide_visitors">
+					<div style="float: right; ">
+							<br>
+							<a href="http://s11.flagcounter.com/more/kap"><img src="http://s11.flagcounter.com/count2/kap/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_0/pageviews_0/flags_0/percent_0/"
+								 alt="Flag Counter" ></a>
+							<br /><br />
+					</div>
+				</div>
+				
+			</div>
+		</div>
+	</div>
+</body>  
+
+</html>

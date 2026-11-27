@@ -1,0 +1,429 @@
+
+
+
+<div class="titulo2">OOP</div>
+<div class="titulo3">
+	Difference between Class and Object<br>
+	<h5>Class is the blueprints, and object is the instance of a class, when its in memory</h5><br>
+	What is Encapsulation in OOP?<br>
+	<h5>Wrapping code and data in a single unit, usually a class</h5><br>
+	What is polymorphism in OOP?<br>
+	<h5>Refers to the ability of child classes to be treated as objects of a common super class</h5><br>
+	Overloading vs Overriding?<br>
+	<h5>first is for a method class that share the same name but different parameters, second if for overriding a method from a parent class</h5><br>
+	Inherence<br>
+	<h5>child class has all methods and properties than the parent, that is why polymorphism is possible.</h5><br>
+</div>
+
+<div class="titulo2">Frameworks and Libs</div>
+<div class="titulo3">
+<h3 class="titulo3">Dagger 2 annotations <br></h3>
+	<h5>@Module   -> for the class from wich we have an instance to inject, should have this as class anotation, a method inside </h5>
+	<h5>@Provides -> for the method inside a class with @Module anotation, it returns the instance to inject</h5>
+<pre>
+@Module
+class NetworkModule {
+	@Provides
+	Retrofit provideRetrofit() {
+		return new Retrofit.Builder()
+			.baseUrl("https://api.example.com")
+			.build();
+	}
+}	
+</pre>
+	<h5>@Component -> for interfaces, to connect the provider of depencencies with the class that need the injection</h5>
+<pre>
+@Singleton
+@Component(modules = {AppModule.class, NetworkModule.class})
+interface AppComponent {
+	void inject(MyApplication app);
+}	
+</pre>
+	<h5>@inject -> for the method that we need to inject an instanc3 </h5>
+<pre>
+class UserRepository {
+	@Inject
+	public UserRepository(ApiService apiService) {
+		this.apiService = apiService;
+	}
+}	
+</pre>
+<h3 class="titulo3">RxJava <br></h3>
+	<h5>es para manejo asyncrono usando observables. puntos principales: <br>
+		<ul>
+			<li>manejos asyncrono de eventos y operaciones</li>
+			<li>secuencia de observables y posibilidad de subscribirse a recibir manejarlos con reactive operators</li>
+			<li>varios operadores para manejar, filtrar y transforma secuencia de obvservables</li>
+			<li>Hilos, permite cambiar de hilo de ejecucion facilkente,</li>
+			<li></li>
+		</ul>
+	</h5><br>
+</div>
+
+<div class="titulo2">Adapter vs Delegation Design patterns</div>
+<div class="titulo3"> Both enable communication between components, the the purpose is different:<br>
+	Adapter convert one interface into another, and Delegation gives some responsibility or task to another.<br>
+</div>
+
+<div class="titulo2">Build Variants vs Flavors</div>
+<div class="titulo3"> A build variant is a combination of a product flavor and a build type. You configure the build <br>
+	types (like debug and release) globally, while product flavors handle environment-specific configurations.
+	<pre>
+		buildTypes {//build variants
+			debug {
+				applicationIdSuffix ".debug"
+				versionNameSuffix "-DEBUG"
+				debuggable true
+				buildConfigField "Boolean", "ENABLE_LOGGING", "true"
+			}
+			release {
+				minifyEnabled true
+				proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+				signingConfig signingConfigs.release
+				buildConfigField "Boolean", "ENABLE_LOGGING", "false"
+			}
+		}	
+		....
+		android {  //flavors
+			flavorDimensions "environment"
+			productFlavors {
+				test1 {
+					dimension "environment"
+					applicationIdSuffix ".test1"
+					versionNameSuffix "-TEST1"
+					buildConfigField "String", "BASE_URL", '"https://test1.example.com/api"'
+				}
+				test2 {
+					dimension "environment"
+					applicationIdSuffix ".test2"
+					versionNameSuffix "-TEST2"
+					buildConfigField "String", "BASE_URL", '"https://test2.example.com/api"'
+				}
+				....
+			}
+	</pre>
+</div>
+
+<div class="titulo2">MVVM vs LiveData</div>
+<div class="titulo3"> ViewModel is an observable patter that is life-cycle aware(from where it was created), and a 
+	holder for data. (commonly used to hold livedata) <br>
+	LiveData is a container class for observable data. 'var alDogs = MutableLiveData&lt;CustomObject&gt;()' 
+	and update the value with 'alDogs.value = getData()'
+</div>
+
+<div class="titulo2">Flow vs MutableStateFlow vs MutableSharedFlow</div>
+<div class="titulo3"> 
+	All are used in ReactiveProgramming,<br>
+	<ul>
+		<li><b>Flow : </b> cold by default, do not save state, simplest, val flow = flow{emit(1), emit(2)} </li>
+		<li><b>MutableStateFlow:</b>Have an initial value, always keep last value, is Hot, 
+			val state = MutableStateFlow(0); <br>
+			state.value = 1</li>
+		<li><b>MutableSharedFlow:</b> Do not need initial value, and doesnt keep state, used for unique events: 
+			val events = MutableSharedFlow&lt;String&gt;(); <br>
+				events.emit("Navigate")
+		</li>
+
+	</ul>
+	<br>
+	LiveData is a container class for observable data. 'var alDogs = MutableLiveData&lt;CustomObject&gt;()' 
+	and update the value with 'alDogs.value = getData()'
+</div>
+
+<div class="titulo2">View Binding</div>
+<div class="titulo3"> set up with 'viewBinding { enabled = true }'  in gradle.<br>
+	and in our class where we want to use vb, we create a global variable : 'ActivityMainBinding binding' <br>
+	Update setcontentView with : 
+<pre>
+binding = ActivityMainBinding.inflate(getLayoutInflater());
+setContentView(binding.getRoot())
+
+//where we hade. btn = findViewById(..) => binder.button_name
+</pre>
+	
+</div>
+
+<div class="titulo2">SOLID PRINCIPLES</div>
+<div class="titulo3">
+	S -> Single Responsability:<br>
+	<h5>Similar to Encapsulation, A class should have exactly one reason to exist</h5><br>
+	O -> Open Closed : <br>
+	<h5>Adopted by kotlin, class should be open for extencion, closed for modification</h5><br>
+	L -> Liskov Substitution:<br>
+	<h5>similar to polymorphism. Child classes can be used as parent classes</h5><br>
+	I -> Interface Segregation: <br>
+	<h5>Do not force to use interfaces all the time</h5><br>
+	D -> Dependency Inversion<br>
+	<h5>Las dependencias deben satisfacerse atravez de Interfaces o clases abstractas</h5><br>
+
+</div>
+
+<div class="titulo2">Clean Architecture</div>
+<div class="titulo3">
+	Aproach that aims to create a system easy to understand, maintain, and evolve. by Robert C. Martin (Uncle Bob)
+	in the book "Clean Architecture: A Craftsman's Guide to Software Structure and Design".  <br>
+	The main principles revolve the idea of separations the concerns of a software application into different 
+	layers, each with a distinct Responsability.<br>
+	<ul>
+		<li>Layered Architecture : The architecture is divided into concentric layers, with each layer having specific 
+			responsibilities. The core idea is to keep the business logic at the center and isolate it from external \
+			concerns like UI, databases, or frameworks. </li>
+		<li>Independence : Each layer should be independent of the others, meaning changes in one layer (like the 
+			database or UI) shouldn't directly affect the business logic. This makes the system more modular and easier 
+			to maintain or swap out components.</li>
+		<li>Dependency Rule : All dependencies must point inward, towards the higher-level layers of the application. 
+			For example, the business logic should not depend on external systems (like databases or the web 
+			framework); instead, those systems should depend on the business logic.</li>
+		<li>Entities : business rules -> functions, like add 10% in taxes after shopping</li>
+		<li>Use cases : class from a business logic -> getUserInfoForDisplay </li>
+		<li>Interfaces Adapters : middle class to saparate and comunicate ui with framewors and drivers </li>
+		<li>Frameworks and Drivers : framewors, libraries, databases.. </li>
+	</ul>
+	<img src="assets/clean_arch.png" alt="Example Image"><br>
+	in android we use<br>
+	Presentation layer where the viewmodel just controls the states and logic of the UI.(compose)<br>
+	Domain Layer : the viewmodel consume todas las reglas de negocio del domain layer.<br>
+	Data Layer : here is the data of the apps, like repository or database or some models..<br>
+</div>
+
+<div class="titulo2">Java </div>
+<div class="titulo3">
+	Difference between Heap and Stack in Java Memory<br>
+	<h5>stack is assigned to every individual program and its fixed. and Heap memory can be allocated by java when its required.<br>Only the heap memory
+	gets cleaned when java gc is executed</h5><br>
+	final vs finally vs finalize<br>
+	<h5>final is a modifier for variebles(cant be change), methods(cant be overwritten) and classes(cant be extende). finally is for a try-catch-finally, and 
+		finalize is for creating a method in a class that will be executed bf garbage collector is called.
+	</h5><br>
+	When to use super keyword<br>
+	<h5>when trying to access methosds or attributes of the parent class</h5><br>
+	Can static methods be overwritten<br>
+	<h5>No</h5><br>
+	Why strings are inmmutable in java?<br>
+	<h5>For security reazons and also, bc, its a mechanism by jvm to have a reserved memory place in the heap called, string pool</h5><br>
+	list vs linkedlist<br> usualmente es mejor list en memoria y acceso a elementos, linkedlist es mejor para anexar y borrar (DB).<br>
+	<br>HashMap vs HashTable?<br>
+	<h5>HashMap is not synchronized and HashTable is</h5><br>
+	Hashmap vs HashSet<br>
+	<h5>implements Map interface, vs Set interface, both do not maintain order, not synchronizeds,cant containt repeats(index or value in set)
+	</h5><br>
+	How we can use threads in java?<br>
+	<h5>There are two ways.. extending the Thread class, or implementing the Runnable interface, and both start with myClass.start() method</h5><br>
+	Difference between Throw And Throws?<br>
+	<h5>first, manually throws the exception, the second, is for the method, thay may throw and exception</h5><br>
+	Transient keyword
+	<h5>for security reason, you may indicate that  a memeber of a class wont be serialized, so when the object is sent through the network, this will be lost</h5><br>
+    <h5>HashCode</h5><br>
+	implemented method in hashbased collections ->  Hashmap, HashSet, linkedhashmap, linkedhashset (main difference is preserve order)... is a unic int code.. used to identify the object.<br>
+	<pre>
+data class Persona(name:String, age:Int){ 
+	override fun hashcode() = 1; 
+	override fun equals(other:Any?) = return true;
+}	
+//if we do 	
+val person1 = Person("teemo", 300)
+val person2 = Person("ashe", 32)
+val hm = HashMap&lt;Person,String&gt;()
+hm[person1] = "kaitlyn"       //same as ht.put(person1,"kaitlyn")
+hm[person2] = "miss fortuna"  //same as ht.put(person2,"miss fortuna")
+//if we print
+println(hm.toString()+", hm size "+hm)
+//this will show Person(miss fortuna, 32) , hm size : 1..  
+// como se sobreescribe el hashmap y el equals, pensara que todos los persons, son iguales.. 
+//por eso sobreescribe el hash map
+	</pre>
+
+</div>
+
+<div class="titulo2">kotlin </div>
+<div class="titulo3">
+	What Any, Nothing, Unit, Object<br>
+	<h5>Any : similar to Object in java.. all classes extend from any, has a private constructor, so cant be instanciated,<br>
+	Nothing : represent a value that never existe, used for a return type for a function that never ends, or never returns.<br>
+	Unit : Function does not return a useful value, and its a singleton.
+	object : Defines a class and create the instance at the same time. creates a singleton.. and when used with companion,
+	creates a singleton associated with a class. Flexible way to create singleton, companion objects anonymous objects.
+	</h5>
+
+	What are data classes<br>
+	<h5>simple pojo classes, kotlin automatically generates its hashcode(), equal(), toString() methods.</h5><br>
+
+	lazy vs lateinit<br>
+	<h5>lateinit  its a promise to the compiler that the value will be initialized in the future
+<pre>
+//with mutable variable[var]
+
+ lateinit var name: String       //Allowed
+ lateinit val name: String       //Not Allowed
+
+ //with only non-nullable data types
+
+    lateinit var name: String       //Allowed
+    lateinit var name: String?      //Not Allowed
+	
+</pre><br>
+And lazy is by delegation, to prevente unnecessary initializations of objects:<br>
+//class DocumentPrinter(printer: Printer) : Printer by printer <br>
+var cad:String by lazy{
+	"hola mundo"
+}
+<br>
+
+	</h5><br>
+
+	What are sealed clases<br>
+	<h5></h5>A sealed class in Kotlin is a class that can have only a limited set of subclasses, which are known at compile-time</h5><br>
+	What are Nullable Types:<br>
+	<h5>all classes are non-nullable by default, unless its marked with '?' sign, example: val cad:String? = null</h5><br>
+	lateinit vs lazy<br>
+	<h5>variable will be initialized later, and lazy declara una constante (val) is used for delegation. val nombre:String by lazy {'charlito'}</h5><br>
+	Null Safety:<br>
+	<h5>System by kotlin to prevent NullPointer Exceptions at run time: 'var a:String = "hola"; var a = null;' genera error</h5><br>
+	Elvis operator:<br>
+	<h5>Siple way to add a value depending if its first assignation is null or not. 'val result = value1?:value2'</h5>
+	What are dispatches in Kotlin<br>
+	<h5>help the corutine to decide which thread is going to be used. Main (ui thread), IO(thread for network operations), Default(Shared background pool of threads) </h5><br>
+	Diferencias kotlin vs Java<br>
+	<h5>nulsafety, coroutines support, data classes, extension funtions, Data Type inference, SmartCasting 'if (obj is Int) {....}'</h5>
+	LiveData<br>
+	<h5>Holder class that can be Obvserver usually within a ViewModel:  </h5><br>
+	
+</div>
+
+<div class="titulo2">Coroutines </div>
+<div class="titulo3">
+	Coroutines:<br>
+	<h5>its a design patter for asynchronous programming. allowing to writte async code in sequential style.<br>
+	lightwave, cooperative and highly efficiente alternative to threads.<br>
+	A coroutine can be launched using the 'launch' or 'async' builders, the inside runs in paralel secuencially.</h5><br>
+
+	Coroutines launch vs async:<br>
+	<h5>launch returns a job, and its used to fire and forgot operations. launch checked exeption if fail<br>
+<pre>
+	val job = GlobalScope.launch { //launch returns a job object
+		// Coroutine code
+		println("Task executed") 
+	}
+	job.join()  // Wait for coroutine to complete
+</pre><br>
+	async: Returns an object that holds a value of type 'T' (Generic). permite llamada a await(). only launch excetion in await
+<pre>
+	val deferred = GlobalScope.async {
+		// Coroutine code that returns a result
+		42 //the last expression is encapsulated in a deferred object. where we can get it.
+	}
+	val result = deferred.await()  // Wait for result and get the value
+	println(result)  // Output: 42	
+</pre>
+	</h5><br>
+
+	Coroutines Scope & Dispatcher<br>
+	<h5>Scope defines the lifecycle and context of coroutines. when its started and how can they be canceled.<br>
+		Dispatcher defines in which thread it will work.
+	<pre>
+GlobalScope.launch(Dispatcher.IO){}// never gets cancel, not even when the activity is destroyed, 
+// dispatcher io is for network operations
+
+viewModelScope.launch(Dispatcher.Main){}// lives as long as it doesnt finish or the view model is alive
+// distpatcher.Main is for ui operations and update livedata objects
+
+lifeCycleScope.lauch(Dispatcher.Default)// for lifecycle objects, like activity or fragment
+//dispatcher.Default is for data process and computer intensive task.
+
+notes. 
+only scope can cancel a courutine!
+scope.launch{...}  //returns a job scope
+</pre>
+<br>
+
+	Coroutines runBlocking:<br>
+	<h5>runBlocking creates a coroutine that blocks current thread to prevent the program from exiting before coroutines finish.</h5><br>
+
+	Coroutines withContext:<br>
+	<h5>It is used to switch the execution context of a coroutine to a different thread</h5><br>
+	<pre>
+runBlocking{
+	...
+	withContext(Dispatchers.Main){  //cambiamos la ejecucion al ui thread
+	}
+	...
+}
+	</pre>
+
+
+
+</div>
+
+<div class="titulo2">Flows </div>
+<div class="titulo3">
+	In coroutines, a flow is a type that can emit multiple values sequentially:<br>
+	There are three entities involved in streams of data:<br>
+	<ul>
+		<li>producer</li>
+		<li>intermediaries (optional)</li>
+		<li>consumer</li>
+	</ul>
+	<pre>
+runBlocking {
+	val myFlow = flow {
+		for (i in 1..3) {
+			delay(100) // pretend we are doing something useful here
+			emit(i) 
+		}
+	}
+
+	myFlow.collect { value ->
+		println(value)
+	}
+}		
+	</pre><br>
+	<div class="titulo2">States </div>
+	<div class="titulo3">Compose State vs Kotlin StateFlow:<br>
+		<table>
+			<tr>
+				<td>Compose State</td>
+				<td>Kotlin State flow</td>
+			</tr>
+			<tr>
+				<td>State&lt;T&gt; & MutableState&lt;T&gt;</td>
+				<td>StateFlow&lt;T&gt; & MutableStateFlow&lt;T&gt;</td>
+			</tr>
+			<tr>
+				<td>lifecycle aware with compose</td>
+				<td>Asynchronous stream of data can emeit multiple values <br>
+				Handle multiple subscribers; works across different app layers<br>
+				 a StateFlow is collected to listen to for values from the stream
+				</td>
+			</tr>
+
+		</table>
+
+
+	</div>
+	
+
+
+</div>
+
+<div class="titulo2">Android <small>05/05/2024</small></div>
+<div class="titulo3">
+	Components of an android application: <br>
+	<h5>Activity, Service, Broadcast Receiver, Content provider</h5><br>
+	ANR?: <br>
+	<h5>Application non responding error, usually happens when there are expensive operations in the UI Thread</h5><br>
+	Memory Leak?<br>
+	<h5>Hapens when the GC cant recall memory. Using weak references may solve the issue.</h5><br>
+	Difference between Activity and Fragment<br>
+	<h5>Activity s a top-level component and Fragment is a sub-component of an activity. and lifecycle of fragament is linked to its host</h5><br>
+	Types of Persistent Data<br>
+	<h5>Shared Preferences, sqlite, files</h5><br>
+	What languaje is used in gradle<br>
+	<h5>Groovie</h5><br>
+	product flavors vs build variants<br>
+	<h5>build types is dev and prod and the basics of the app, flavors let you have different code for each flavor. and  build type+flavor = build variant</h5><br>
+	<br>
+	<h5></h5><br>
+
+
+</div>
+		

@@ -1,0 +1,69 @@
+
+<div class="titulo2">
+    Navigatot <small>created 05/05/2024</small>
+</div>
+<div class="tutos_contenido">
+<div class="text">
+    Navigation component of jetpack, is a collection of libreries, plug-ins and tooling to simplify android 
+    navigation. <br>basically  its done for:
+<ul>
+<li>simplified setup for common navigation patterns</li>
+<li>handles backstack automatically</li>
+<li>automates fragment transactions</li>
+<li>type safe argument passing</li>
+<li>handles transition animation</li>
+<li>simplified deep linking</li>
+<li>centralizes and visualizes navigation</li>
+</ul>
+<br><br>
+The main components are: <br>
+<ul>
+<li>Navigatoin graph</li>
+<li>NavHostFragment</li>
+<li>NavController</li>
+</ul>
+</div>
+
+<span class="label label-info">example</span>
+<pre>
+class MainActivity : ComponentActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        //enableEdgeToEdge()
+        setContent {
+             init()
+        }
+    }
+}
+
+@Composable
+fun init(){
+    val navController = rememberNavController()
+
+    NavHost(navController = navController, startDestination = "screen1") {
+        composable("screen1") { GetScreen1(navController)}
+        composable("screen2") { GetScreen2(navController)}
+    }
+
+}
+....
+@Composable
+fun GetScreen2(navController: NavHostController) {
+    Column (modifier = Modifier
+        .padding(20.dp)
+        .fillMaxSize()
+        .background(Color.Black),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ){
+        Text(text = "Screen 2",fontSize = 30.sp, color = Color.White)
+        
+        Spacer(modifier = Modifier.width(200.dp))
+        
+        Button(onClick = {navController.navigate("screen2")}) {
+            Text(text = "go to screen 1")
+        }
+    }
+}
+
+</pre>

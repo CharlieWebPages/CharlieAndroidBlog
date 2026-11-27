@@ -1,0 +1,84 @@
+
+<div class="titulo2">
+    React 101   (Work in progress... )
+</div>
+<div class="tutos_contenido">
+<br>
+Es una libreria muy popular usada en Fb, Netflix, AirBnB, Uber y mas...   Se enfoca en hacer una sola cosa muy bien, Componentes, Estos son partes de UI 
+que pueden integrarse para crear un FrontEnd. Tambien son reutilizables.<br>
+Estos componenetes son mostrados usando un VDOM (virtual document object model). Como sabemos, cambios al DOM son costosos. VDOM compara el actual DOM con 
+el VDOM para minimizar los cambios requeridos al DOM.<br>
+
+
+
+
+Getting starting<br>
+
+<ul>
+    <li>Instalar Node.js  -> ya hay un modulo que explica esto.</li>
+    <li>sudo npm install create-react-app -g</li>
+    <li>Commandos basicos : </li>
+    <li>npm start -> Starts the development server.</li>
+    <li>npm run build  -> Bundles the app into static files for production.</li>
+    <li>npm test -> Starts the test runner. </li>
+    <li>npm run eject</li>
+</ul>
+<br><br>
+
+Borremos todos los contenidos del folder src y re-creemos index.js y App.js en blanco. <br>
+<span class="label label-info"> index.js (Debe ser nombrado exactamente asi)</span><br>
+<pre>
+
+import React from "react";       //todos los js de react llevan este import
+import ReactDOM from 'react-dom'; //para acceder al doom
+import App from "./App"           //este es el nombre del componente a instanciar del archivo App.js
+
+ReactDOM.render(
+    &lt;App /&gt;,              //ponemos nuestro contenido de componente App importado aki.
+    document.getElementById('root')   //este es el div=id dentro de nuestro html, public/index.html 
+)
+
+</pre><br><br>
+Ahora veamos el componente inicial App.js (Todos los componentes deben iniciar con letra mayuscula)<br>
+<span class="label label-info"> App.js</span><br>
+<pre>
+import React from "react";
+
+
+class App extends React.Component{
+render(){
+    return (
+        &lt;div&gt; 
+            here is my first component in react 
+        &lt;/div&gt;
+    )
+}
+}
+
+export default App		 //para que la puedas importar en index.js
+
+// podemos agregarle estados a esta clase despues
+</pre><br>
+Aun que es la manera clasica de definir components, tambien se puede con 'const App'<br><br>
+<span class="label label-info"> App.js</span><br>
+<pre>
+
+import React from "react";
+
+const App = () ==> {
+return (
+    &lt;div&gt; 
+    here is my first component in react 
+    &lt;/div&gt;
+)
+
+}
+
+//no puede usar states
+</pre> <br><br><br>
+
+
+</div>
+
+
+

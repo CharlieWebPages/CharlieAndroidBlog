@@ -1,0 +1,184 @@
+<div class="titulo2">
+	Android NDK <small>created 29/11/2018</small>
+</div>
+
+<div class="tutos_contenido">
+	There is not much information about NDK as it should, may be its because its rarely used and it's seems like a really
+	advance feature. But the main idea
+	of nkd is to run C/C++ code along with you Java (now also kotlin), and this is easy with the right up-to-date
+	instructions (which are hard to find this days).
+	<br>
+	Before jumping into the code remember to install Android NDK, CMAKE &amp; LLDB from SDK tools.
+
+	<br>
+	There are a few points to cover in order to use a c class in android, so we we will start with a really simple c class
+	used to get the factorial number of 10<br>
+	this is the class:<br>
+	<span class="label label-info">factorial.c</span><br>
+	<pre>/* factorial.c -- It computes repeatedly the factorial of an integer entered
+ * by the user. It terminates when the integer entered is not
+ * positive.
+ *
+ */
+#include &lt;jni.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int fact(int n);
+
+int main(void) {
+    int current;
+
+    printf("Enter a positive integer [to terminate enter non-positive] &gt; ");
+    scanf("%d", ¤t);
+    while (current &gt; 0) {
+        printf("The factorial of %d is %d\n", current, fact(current));
+        printf("Enter a positive integer [to terminate enter non-positive] &gt; ");
+        scanf("%d", ¤t);
+    }
+}
+
+/* n is a positive integer. The function returns its factorial */
+int fact(int n) {
+    int lcv;    /* loop control variable */
+    int p;      /* set to the product of the first lcv positive integers */
+
+    for (p = 1, lcv = 2; lcv &lt;= n; p = p * lcv, lcv++);
+    return p;
+}
+
+//This is the simple methos we are calling from Java
+int factorial(void) {
+    return fact(10);
+}
+
+char *getStr(void) {
+    char wordd[10 + 1];
+
+    return wordd;
+}
+
+/**REMEMBER NAMING CONVATIONS:
+ * We have to start this method with Java_ + our package name + Name of our Activity + method Name
+ * But instead of " . " we write "_"
+ * thats why, our method name is :
+ * Java_  com_example_carlosarturo_testndk4_  + MainActivity_ +  factorial10FromJNI
+ **/
+
+ // jint is the kind of return type, it could be jstring, jobject, etc.
+JNIEXPORT jint JNICALL
+Java_com_example_carlosarturo_testndk4_MainActivity_factorial10FromJNI(JNIEnv *env, jobject thiz) {
+#if defined(__arm__)
+#if defined(__ARM_ARCH_7A__)
+#if defined(__ARM_NEON__)
+#if defined(__ARM_PCS_VFP)
+#define ABI "armeabi-v7a/NEON (hard-float)"
+#else
+#define ABI "armeabi-v7a/NEON"
+#endif
+#else
+#if defined(__ARM_PCS_VFP)
+#define ABI "armeabi-v7a (hard-float)"
+#else
+#define ABI "armeabi-v7a"
+#endif
+#endif
+#else
+#define ABI "armeabi"
+#endif
+#elif defined(__i386__)
+#define ABI "x86"
+#elif defined(__x86_64__)
+#define ABI "x86_64"
+#elif defined(__mips64)  /* mips64el-* toolchain defines __mips__ too */
+#define ABI "mips64"
+#elif defined(__mips__)
+#define ABI "mips"
+#elif defined(__aarch64__)
+#define ABI "arm64-v8a"
+#else
+#define ABI "unknown"
+#endif
+	// if we want to test it, we can simply return a String :
+    // return (*env)-&gt;NewStringUTF(env, "Hello from JNI from my custom c file.");
+    return factorial();
+}
+</pre>
+	<br>
+	<ul>
+		<li>Now that we have our C file prepared to interact with our projects, we most added into our project. <br>
+			First lets create a folder called cpp, as it shows in the next picture:<br>
+			<img src="./assets/ndk_cpp.png" width="300">
+		</li>
+		<li> Now let's copy/paste our factorial.c file here </li>
+		<li> Let's create one more file in here, by: right click cpp folder &gt; new file, and lets name it CMakeLists.txt</li>
+	
+			<br>
+			<span class="label label-info"> CMakeLists.txt </span><br>
+			<pre># this is a comment. 
+# IT MUST HAVE A VERSION OR IT WILL FAIL				
+cmake_minimum_required(VERSION 3.4.1)
+
+# we can add here any number of .c files we want to include in our project.
+add_library(factorial SHARED
+			factorial.c)					
+			</pre>
+		<li>
+			Now lets update our build.gradle to connect our .c file.
+			<br>
+			<span class="label label-info"> build.gradle </span><br>
+			<pre>...
+...
+buildTypes {
+	release {
+		minifyEnabled false
+		proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+	}
+}
+externalNativeBuild {
+	cmake {
+		path "src/main/cpp/CMakeLists.txt"
+	}
+}
+
+flavorDimensions 'cpuArch'
+productFlavors {
+	arm7 {
+		dimension 'cpuArch'
+		ndk {
+			abiFilter 'armeabi-v7a'
+		}
+	}
+	arm8 {
+		dimension 'cpuArch'
+		ndk {
+			abiFilters 'arm64-v8a'
+		}
+	}
+	x86 {
+		dimension 'cpuArch'
+		ndk {
+			abiFilter 'x86'
+		}
+	}
+	x86_64 {
+		dimension 'cpuArch'
+		ndk {
+			abiFilter 'x86_64'
+		}
+	}
+	universal {
+		dimension 'cpuArch'
+		// include all default ABIs. with NDK-r16,  it is:
+		//   armeabi-v7a, arm64-v8a, x86, x86_64
+	}
+}				
+			</pre>
+		</li>
+	</ul>
+<br>
+	And that's it.  Not too complicated right?,<br>
+	Happy coding :) <br>
+	
+
+</div>

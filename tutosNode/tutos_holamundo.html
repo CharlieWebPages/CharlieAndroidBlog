@@ -1,0 +1,135 @@
+
+<div class="titulo2">
+	Node.js   Este tutorial no tiene repositorio.
+</div>
+<div class="tutos_contenido">
+	<div class="tituloSimple2" >
+	Instalar NodeJS
+	</div>
+	Abre la terminal y actualiza brew. <codigo> user$ brew update </codigo> ahora ya puedes instalar node con un simple comando: 
+	<codigo> user$ brew node</codigo>. Ahora solo comprobemos que nuestro servidor esta correctamente instalado.<br>
+	En nuestra terminal escribimos: <codigo> user$ node -v </codigo> Tambien hay que asegurarnos que tenemos npm instalado.<codigo> user$ npm -v </codigo>
+	NPM es un package manager for javascript.<br>
+	Si se ejecutan correctamente estos comandos y te muestra sus versiones correspondientes, podemos continuar a crear nuestra servicio get 
+	(página web).<br>
+	<br><br>
+	<div class="tituloSimple2" >
+	Módulos
+	</div>
+	NPM: node package manager, como se mencionó, es un manejador de packetes de node. Lo utilizaremos para descargar un packete básico, express:<br>
+	<codigo>$nmp install -g express</codigo> para instalar y "-g" tener acceso desde la terminal de mac.<br>
+	Los módulos mas comunes en Express, Connect, Socket.io, Pug/Jade, Mongo, Coffie-Script, Package.json<br>  Este ultimo ya viene por default en 
+	nuestra instalacion de node.js. <br>
+	Crearemos nuestro archivo prueba.js en la hubicacion deseada.<br>
+	Ahora en terminal ejecutaremos <codigo>$npm init</codigo> para crear nuestro archivo package.json, el cual debe ir en todos nuestros projectos nodejs.<br>
+	En linea de comandos te solicitará diversa información, usualmente solo con dar enter y aceptar es suficiente. Este archivo tambien puede ser generado 
+	y editado manualmente para agregar dependencias, por ejemplo, si utilizamos el modulo de express debemos agregarselo de la siguiente manera:<br>
+	<br>
+<span class="label label-info">package.json</span>
+<pre>
+{
+  "name": "repaso",
+  "version": "1.0.0",
+  "description": "none",
+  "main": "repasoholamundo.js",
+  "dependencies":"{
+  	"express":"ˆ4.14.0"
+  }",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "charlito",
+  "license": "ISC"
+}
+</pre>
+	<br><br>
+	<div class="tituloSimple2" >
+	Hola Mundo en NodeJs
+	</div>
+	Para este ejemplo utilizaremos visual estudio core como ide. Se descarga desde su página web y se agrega al path desde la misma consola que viene 
+	dentro del IDE(abrir comando con  shift+command+p), con el comando: <codigo>$shell command</codigo><br>
+	<span class="label label-info">holamundo.js</span>
+<pre>
+//las apps de node deben contener la extencion .js.
+var http = require('http');
+var fs = require('fs');
+
+var hostname = '127.0.0.1';
+var port = 3000;
+
+//cargaremos la pagina web index.html
+fs.readFile('index.html',(err,html)=>{
+    if(err){
+        throw err;
+    }
+
+    var server = http.createServer((req,res)=>{
+        res.statusCode = 200;  //codigo de sucess
+        res.setHeader('Content-type', 'text/html');
+        res.write(html);
+        res.end();
+    });
+
+    server.listen(port, hostname, ()=>{
+        console.log('Servicio iniciado en el puerto: '+port);
+    })
+});
+</pre>
+<br>
+Ahora, creamos o copiamos al folder actual una pagina web simple con nombre index.html<br>
+Listo, ahora si podemos ejecutar nuestro primer script en terminal con el comando: <codigo>user$ node holamundo.js</codigo><br>
+En nuestro navegador ingresando http://127.0.01:3000 podremos ver la página que creamos. <br> Y para detener el server solo basta con 
+ir a la terminal y presionar <codigo>control+c</codigo><br>
+Esto si bien es muy simple, hay una mejor forma de lograrlos con el módulo de ExpressJS, como veremos a continuación.<br>
+
+<br>
+<div class="titulo2">
+	ExpressJS
+</div>
+Express es un opensource web-framework para NodeJS.   Principales caracteristicas:<br>
+<ul>
+	<li>Usado para construir Web Apps y APIS</li>
+	<li>Framework para nodejs mas popular</li>
+	<li>Uses MVP</li>
+</ul> 
+<br>
+Los pasos para crear un servidor express con nodejs:<br>
+<ul>
+	<li>Crear archivo *.js :</li> facilmente con el comando <codigo> user$ nano expresstest.js </codigo>
+	<li>Crear archivo package.json:</li> <codigo> user$ npm init</codigo>
+	<li>Instalar ExpressJS:</li> <codigo>user$ npm install express --save </codigo>
+</ul>
+<br>
+<span class="label label-info">expresstest.js</span>
+<pre>
+//equivale a import com.java.express.*; en java
+var express = require('express');//se necesita instalar
+var path = require('path');//ya viene instalado en nodejs
+
+//se instancia la app como un server express
+var app = express();
+
+//respondemos a peticiones tipo get:
+app.get('/',function(req,res){
+        res.send('servidor ejecutandose sin problemas');
+});
+
+
+app.listen(3000,function(){
+    console.log('Server funcionando en puerto 3000  :)');
+});	
+</pre>
+<br>
+Listo, ya tenemos nuestro servidor, el cual podemos ejecutar desde termina con: <codigo>user$ node expresstest</codigo> <br><br>
+
+<div class="titulo2">
+	NodeMon!!
+</div>
+Se que suena como pokemon, pero bear with me on this one.<br>
+Nodemon es un módulo para reiniciar el servidor automaticamente cuando se realizan cambios en los archivos existentes del proyecto Node.<br>
+Instalaremos nodemon con <codigo>user$ npm install -g nodemon</codigo> "-g"es usada para declarar glovalmente el comando, y no sea necesario instalarlo 
+en cada uno de nuestros proyectos de nodejs.<br>
+Y ahora simplemente ejecutamos nuestro servidor con: <codigo>user$ nodemon myjsfile.js</codigo> y voyla!!<br>
+Ahora como siempre......  Happy Coding.
+
+</div>

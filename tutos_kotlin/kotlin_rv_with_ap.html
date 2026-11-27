@@ -1,0 +1,118 @@
+
+<style>
+    iframe {
+        width: 100%;
+        height: 600px; /* Adjust height as needed */
+        border: none;
+    }
+</style>
+
+<div class="titulo2">
+	Kotlin RecyclerView with MVP <small>updated  23/01/2025</small>
+</div>
+<div class="tutos_contenido">
+
+first of all.. dependencies : <br>
+/*<br>
+val retrofitVersion = "2.11.0"<br>
+implementation("com.squareup.retrofit2:retrofit:$retrofitVersion")<br>
+implementation("com.squareup.retrofit2:converter-gson:$retrofitVersion")<br>
+implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9")<br>
+*/<br>
+<br>
+<span class="label label-info">Lets see the code</span><br>
+<pre>
+    class Presenter {
+
+        lateinit var activity: MainActivity
+        lateinit var rv: RecyclerView
+        lateinit var buttonInit:Button
+        private lateinit var adapter: RVAdapter
+    
+        fun setContext(context: MainActivity) {
+            this.activity = context
+        }
+    
+        fun init() {
+            buttonInit = activity.findViewById&gt;Button&lt;(R.id.btn_init)
+            rv = activity.findViewById<RecyclerView>(R.id.rv_dogs)
+    
+            buttonInit.setOnClickListener {
+                initRetrofitCall()
+            }
+        }
+    
+        private fun initRetrofitCall() {
+            //val jsonAdapter = moshi.adapter&gt;YourDataType&lt;(YourDataType::class.java)
+    
+            var apiCall = Retrofit.Builder()
+                .baseUrl(Utils.getBaseUrl())
+                .addConverterFactory(GsonConverterFactory.create())
+                .build()
+                .create(ApiService::class.java)
+    
+            activity.lifecycleScope.launch {
+                var response = apiCall.getRestServiceAny(Utils.getEndUrl())
+                if (response.isSuccessful) {
+                    try {
+                        val alDogs: ArrayList&gt;Dog&lt;? = response.body()
+                        val size = alDogs?.size
+                        println("sucess : size:" + size)
+                        alDogs?.let {
+                            println("pss funciona en teoria..")
+                            onSuccess(it)
+                        }
+    
+    
+                    } catch (e: Exception) {
+                        println("error : " + e.toString())
+                    }
+                }
+            }
+        }
+    
+        private fun onSuccess(alDogs: ArrayList&gt;Dog&lt;) {
+            println("onSuccess method...")
+            adapter = RVAdapter(alDogs, activity) // Initialize with an empty list initially
+            rv.layoutManager = LinearLayoutManager(activity)
+            rv.adapter = adapter
+            adapter.notifyDataSetChanged()
+        }
+    }
+</pre>
+<br><br><br>
+Now the fun part is the adapter<br>
+<span class="label label-info">Lets see the code</span><br>
+<pre>
+    class RVAdapter(val al:ArrayList&gt;Dog&lt;,val activity:Context) : RecyclerView.Adapter&gt;RVAdapter.MyViewHolder&lt;() {
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
+            var view = LayoutInflater.from(activity).inflate(R.layout.base_layout_rv,parent,false)
+            return MyViewHolder(view)
+        }
+    
+        override fun getItemCount()=al.size
+    
+        override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+           holder.bind(al[position])
+        }
+    
+    
+        class MyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+            fun bind(dog: Dog){
+                itemView.findViewById&gt;TextView&lt;(R.id.rv_title).text = dog.title
+                itemView.findViewById&gt;TextView&lt;(R.id.rv_title).text = dog.title
+    
+            }
+        }
+    }
+
+    //and the interface for apicall used by retrofit:
+    interface ApiService {
+
+        @GET
+       suspend fun getRestServiceAny(@Url url:String): Response&gt;ArrayList&gt;Dog&lt;&lt;
+
+    }
+</pre>
+</div>

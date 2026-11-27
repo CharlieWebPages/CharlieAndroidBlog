@@ -1,0 +1,128 @@
+
+<div class="titulo2">
+    Git: Este tutorial no tiene repositorio!
+</div>
+<div class="tutos_contenido">
+    Git es un SCM (System Content Manager). Es un Software de Control de versiones disenyado por nuestro
+    Amigo Linus Torvalds.
+    <br>
+    Es el manejador de subversiones mas popular en la actualidad y su uso basico es realmente simple, como
+    veremos a continuacion.
+    <br>
+    Antes que nada, descarguemos el programa <a href="http://git-scm.com/">Aquí</a>
+    <br>
+    Un detalle importante que necesitamos recalcar, es que git para windows incluye su propio bash.
+    o command promp, el cual es necesario usar en lugar del 'cmd' clasico de windows.
+    <br>
+    Iniciemos con los puntos basicos.
+    <br>
+    * Ejecutemos el git bash
+    <br>
+    * Con comandos basicos Dos, colocarnos en el folder sobre el que queremos trabajar
+    <br>
+    <br/>
+    Ahora los comandos basicos:
+<pre>
+>git init
+reconoce el folder como el branch master a trabajar
+
+>rm -rf .git
+para el caso de que nos equivoquemos de folder.
+
+>git add myFile.java
+agregamos un archivo al 'staging enviroment'
+stagin es el estado previo al commit.
+
+>git add .
+agregamos todos los archivos en el folder al 'stagin enviroment'
+
+>git commit -m "titulo del cambio o de la modificacion."
+salva el estado del branch. despues nos podemos mover a este branch
+
+En la ultima version que instale (2.6.1.windows.1), no te permite hacer un commit
+si no has configurado dos simples datos de tu cuenta de git. Nombre y E-mail. esto se
+arregla muy facil configurandolo con los siguietnes comandos:
+
+>git config --global user.email "your_email@example.com"
+>git config --global user.name "your_email@example.com"
+
+Podemos comprobar que estos datos esten agregados con:
+>git config --global user.name
+>git config --global user.email
+
+>git checkout myFile.java
+Si despues de un commit haces cambios sobre este archivo.
+el git status nos mostrara el archivo como 'modified', este comando destruye los cambios
+echos sobre el archivo y lo regresa a su ultimo estado  'commited'
+Una nota curiosa, es que un borrado de archivo no commited, es solo otro evento, por lo cual.
+un checkout reaparece el archivo borrado.
+
+>git checkout -- .
+De manera similar, este comando destruye todos los cambios de todos los archivos y se regresa 
+al ultimo estado 'commited'
+
+>git reset HEAD myFile.java
+Si ponemos algo en el staging y lo modificamos. tendremos dos versiones,
+para este caso podemos sacar la que esta en el staging, y dejar todo como modified.
+
+>git log
+Muestra todos los cambios 'commited' efectuados en nuestro branch
+
+>git log -5  //cualquier numero
+Nos muestra los ultimos X commiteds echos.
+
+>git status
+nos muestra el estado de los archivos en nuestro folder
+</pre>
+    <br>
+    Bueno. asi podemos salvar multiples versiones de nuestro codigo, con check points, y la gran ventaja de esto es
+    que siempre podremos regresarnos a un checkpoint y trabajar limpiamente en ese codigo en particular.
+    <br>
+    para esto, necesitamos hacer un par de pasos extras:
+
+<pre>
+>git log
+*Copiar el codigo hexadecimal de alguna version de la cual quieras trabajar
+*Hacer un checkout con este codigo
+>git checkout sdfll3codigohexadecimallw3ls
+* Si se quiere salvar estos cambioes en un nuevo branch:
+>git checkout -b 'nombreDelBranch'
+</pre>
+    Bueno. Ahora veamos como hacer un push a un repositorio GitHub.
+    <br>
+    Primero debemos de tener en mente que un repositorio en github es simplemente un motor Git que esta en el web.
+    <br>
+    Cuando subimos nuestro repositorio actual al web se le conoce como un push, y cuando nos traemos el ultimo repositorio se le
+    conoce como un fetch. Pero estos cambios no los trae a nuestro master branch, si no a un segundo puntero de cambios llamado
+    origin/master y la unica forma de ponerlo en nuestro master branch es hacer un merge
+
+<pre>
+una ves creado un repositorio en github, en la parte de la derecha veras el https clone url.
+>git remote add origin https://github.com/user/repo.git
+(git remote add "nombre repositorio" "url de nuestro repositorio")
+despues simplemente hacemos un push
+>git push -u origin master
+a lo cual te pedira tu nombre de usuario y password de tu cuenta de github. y listo.
+
+UN DETALLE IMPORTANTE ES QUE SI INICIALISAS EL REPOSITORIO CON README FILE. NO PODRAS HACER UN PUSH. DEBERAS HACER UN MERGE
+LUEGO EL PUSH!!!
+
+puedes comprobar que git agrego un remote repository con
+>git remote
+o se puede obtener aun mas informacion con:
+>git remote -v
+
+</pre>
+Un detalle mas que es muy usual es tratar de clonar un repositorio en una cuenta X de github.. esto es muy facil,
+se logra con el comando git clone: <code> git clone https://github.com/blablablablabla.git </code>
+<br>
+Por ultimo, y recopilando, git checkout mybrach => nos mueve a una branch, a la cual podemos agregarle otros comits mediante 
+merge:<br>
+git merge otherBrachWithUpdates  => voila.. ahora mybranch, tiene agregados los cambios de mi otra branch.
+<br><br>
+<img src="assets/git.jpeg" alt="git sheat code" style="width:800px;height:2000px;">
+
+</div>
+
+
+

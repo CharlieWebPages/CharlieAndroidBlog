@@ -1,0 +1,229 @@
+
+<div class="titulo2">
+	Kotlin with MVVM <small>created 10/01/2021 -> updated 04/04/2024</small>
+</div>
+<div class="tutos_contenido">
+	<h2><b>A ViewModel is a holder for ui Data</b></h2> <br>Thats is... a holder place for data.<br><br>
+	When you instantiate a ViewModel, you pass it an object that implements the ViewModelStoreOwner interface. 
+	This may be a Navigation destination, Navigation graph, activity, fragment, or any other type that implements the interface. 
+	Your ViewModel is then scoped to the Lifecycle of the ViewModelStoreOwner. 
+	It remains in memory until its ViewModelStoreOwner goes away permanently.
+	Its an architectural component, which is pretty much just a new library.<br>
+	A view model is designed to store and mange UI related data in a lifecycle conscious way.<br>
+	<h2>Steps to implement ViewModel</h2>
+	<ul>
+		<li>Create a class X that will extend from ViewModel()</li>
+		<li>En esta clase X manejar la logica y una <b>funcion</b> que retorne un valor a actualizar en el UI(mutablestateof)</li>
+		<li>In Activity/Fragment get an instance of the class with 'ViewModelProviders.of(this).get(MyViewModel::class.java)' </li>
+		<li>actualizar el valor en ui mediante la <b>funcion</b></li>
+	</ul> 
+	<br><br>
+
+	Note. this way is to implement view model in clasic xml views. if we are using composables its this:
+	<br>
+	<Table>
+		<tr>
+			<td>Feature</td>
+			<td>viewModel&lt;MyViewModel&gt;()</td>
+			<td>ViewModelProvider(context).get()</td>
+		</tr>
+		<tr>
+			<td>Scope</td>
+			<td>Scoped to Composable lifecycle.</td>
+			<td>Scoped to the ViewModelStoreOwner.</td>
+		</tr>
+		<tr>
+			<td>Use Case</td>
+			<td>Jetpack Compose projects.</td>
+			<td>XML/Fragment/Activity-based projects.</td>
+		</tr>
+		<tr>
+			<td>Integration</td>
+			<td>Automatically integrates with Compose navigation and lifecycles.</td>
+			<td>Manually integrates with View lifecycles.</td>
+		</tr>
+	</Table>
+	<br>
+
+	
+
+Now.. lets jump into the main class.. this time is the viewmodel class : <br>
+<span class="label label-info"> AppViewModel.kt</span>
+<pre>
+class AppViewModel:ViewModel() {
+
+	val msInt = mutableStateOf(1)
+
+	fun updateCont() {
+		msInt.value = msInt.value+1
+	}
+
+	fun getValue(): String {
+		return msInt.value.toString()
+	}
+}
+</pre> <br>
+
+Now lets jump into the activity class to fill the dots..<br>
+<span class="label label-info"> MainActivity.kt</span>
+<pre>
+@Composable
+fun greeting(context:MainActivity) {
+
+	val vm = ViewModelProvider(context).get(AppViewModel::class.java)
+
+	Column(modifier = Modifier.padding(45.dp)) {
+		Button(onClick = { 
+			vm.updateCont()  // el view model es el que contiene la variable tipo 'MutableState'
+		}, modifier = Modifier.fillMaxWidth()) {
+			Text("halo moto.. click me ")
+		}
+		Spacer(modifier = Modifier.height(10.dp))
+		Text(
+			text = "cont =  ${vm.getValue()}",  //esto sobrevive configuration changes
+		)
+	}
+}
+</pre> <br>
+
+And as simple as that....  GG.<br> Happy Coding.
+<br><br><br>
+
+<div class="titulo2">
+	Kotlin with MVVM and Sealed class <small>created 13/04/2025</small>
+</div>
+<br>
+Esta ves comenzaremos con la sealed class<br>
+<pre>
+	sealed class VMState {
+    
+		object Loading : VMState()   //simple singleton 
+		data class Cadena(val data:String) : VMState()    //simple data class
+	
+	}
+</pre> <br><br>
+Ahora el view model: <br><br>
+<pre>
+	class MyViewModel:ViewModel() {
+    
+		private val _uiState = MutableStateFlow &lt;VMState&gt; (VMState.Cadena("10"))
+		val uiState = _uiState.asStateFlow()
+	
+		fun init(){
+	
+			viewModelScope.launch { //simple coroutin
+	
+				var cont = 10
+				while (cont >0){
+					cont --
+					delay(1000)
+						val cad = cont.toString()
+						_uiState.value = VMState.Cadena(cad)  //simple update value 
+				}
+			}
+		}
+	}	
+
+	////////////////
+    // and in our Activity inside a compose function : 
+
+	@Composable
+fun Greeting(name: String, modifier: Modifier = Modifier, viewmodel: MyViewModel) {
+    
+	val uiState by viewmodel.uiState.collectAsState()
+
+    when(uiState){
+        is VMState.Cadena ->{
+            Text(
+                text = "Hello --> ${(uiState as VMState.Cadena).data} !",
+                modifier = modifier
+            )
+        }
+        is VMState.Loading -> {
+            Text(
+                text = "Hello !",
+                modifier = modifier
+            )
+        }
+    }
+}
+
+</pre>
+
+<br>
+now.. thats it.. another classic example
+<br><br><br>
+<div class="titulo2">
+	Kotlin with MVVM and RxJava <small>created 22/04/2025</small>
+</div>
+<br>
+Starting with mainactivity : <br><br>
+<pre>
+	onCreate(...){
+		val vm = ViewModelProvider(this).get(MyViewModel::class.java)
+		..
+		setContent {
+            MVVMwithRxJavaTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    Greeting(
+                        name = "Android",
+                        modifier = Modifier.padding(innerPadding),
+                        vm
+                    )
+                }
+            }
+        }
+	}
+
+	@Composable
+	fun Greeting(name:String, modifier: Modifier, viewModel: MyViewModel) {
+
+    Column (modifier = Modifier.fillMaxSize().padding(50.dp)
+        , verticalArrangement = Arrangement.Center) {
+        Button(onClick = {
+            viewModel.startService()
+        }) {
+            Text("start")
+        }
+        Spacer(modifier = Modifier.height(50.dp))
+        Text("cadena iniical..."+viewModel.text.value)
+    }
+}
+
+</pre>
+ahora el view model: <br><br>
+<pre>
+	class MyViewModel : ViewModel() {
+
+		private val _text  = mutableStateOf(" { }")
+		public val text = _text
+		var cont = 0
+	
+		fun startService(){
+			viewModelScope.launch { //simple coroutin
+	
+				delay(2000)
+				val observer : Observable &lt;String&gt; = Observable.just(" { hola mundo ")
+	
+				val subscribe = observer
+					.subscribeOn(Schedulers.io()) //significa que corre en background
+					.observeOn(AndroidSchedulers.mainThread()) // corre en main thread
+					.subscribe{
+						_text.value = it+(cont++) + "}" //we change the value
+					}
+	
+			}
+		}
+	}	
+
+	/*
+	por ultimo las dependencias....
+	implementation ("io.reactivex.rxjava3:rxjava:3.1.6")
+    implementation ("io.reactivex.rxjava3:rxandroid:3.0.2")
+	*/
+</pre>
+
+<br>
+yep.. once again.. happy coding...
+
+</div>

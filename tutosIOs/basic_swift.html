@@ -1,0 +1,161 @@
+
+<div class="titulo2">
+	Swift4.0 introduction<small>created 26/12/2018</small>
+</div>
+<div class="tutos_contenido">
+
+	We are updating our knowledge on swift now!! <b>It was about time!!</b> <br>
+	Just as in Kotlin, in Swift we can declare variables and final viariables on constant in a different way:<br>
+	<ul>
+		<li>var keyworkd: when the value may change.</li>
+		<li>let keyworkd: when the value can't change.</li>
+	</ul>
+	<br>	
+	<div class="titulo3">
+		Type safety and inference:
+	</div>
+	<ul>
+		<li>Type Safety : </li> Every variable declared must be of an specific type.
+		<li>Inference : </li> Type of the variables can be infered by the compiler
+	</ul>
+	<br>
+	<pre>
+//this is a constant with Infered type
+let finalStr = "inmutable variable"
+
+//Explicity defined String
+var str : String = "Hello, world"
+
+//this is how we log out comments
+print("hola mundo")		
+	</pre>
+	<br>
+	<div class="titulo3">
+		String class, Arrays & Dictionaries
+	</div>
+	String is a specialized class to manage characters and words, and its main methods are:<br>
+	<code>.count, .isEmpty(), .append(), .insert(), .remove(), .split() </code><br>
+	An array in Swift behaves similar to an ArrayList in Java. and here is an example:<br>
+	<pre>
+var myArray:Array&lg;Int&gt; = [];
+
+//is mutable so we can append values
+myArray.append(5)
+myArray.append(12)
+myArray.append(15)
+
+//remove at index 1
+myArray.remove(at: 1)
+
+//Another simple example
+var aColor = ["white", "red", "blue","green"]
+
+for color in aColor{
+	print(color)
+}
+	</pre>
+
+
+
+	In Kotlin even the variable are class, and because of that, there are so many methods we can use on them. <br>
+	Kotlin introduces the inmutable variables, and the difference is that an inmutable variable is a constanst.<br>
+	<ul>
+		<li>Inmutable Variable : val myVar:Int = 13 </li>
+		<li>Mutable Variable : var myVar2:Int = 13 </li>
+	</ul>
+	Kotlin, a Null-Safe language.  In kotlin all variables by default don't support null values. so, in order to support we 
+	must modified our variables:<br>
+	<ul>
+		<li>var myDouble:Double? = null  //declare</li>
+		<li>if (myDouble!! > 0) //use it or can be use with an if myDouble != null</li>
+	</ul>
+	<br>
+	Now, let's see Kotlin types
+	<table>
+		<tr>
+			<th>Type</th>
+			<th>Bit width</th>
+			<th>Example</th>
+		</tr>
+		<tr>
+			<th>Double</th>
+			<th>64</th>
+			<th>var myDouble:Double = 25.4;<br>
+				var myDouble2 = 25.4</th>
+		</tr>
+		<tr>
+			<th>Float</th>
+			<th>32</th>
+			<th>var myFloat:Float = 23f<br>
+				var myFloat2= 23f</th>
+		</tr>
+		<tr>
+			<th>Long</th>
+			<th>64</th>
+			<th>var myLong:Long = 23L<br>
+					var myLong2 = 23L</th>
+		</tr>	
+		<tr>
+			<th>Int</th>
+			<th>32</th>
+			<th>var myInt:Int = 23 <br>
+				var myInt2 = 13</th>
+		</tr>			
+	</table><br>
+	<div class="titulo3">
+			Methods
+	</div>
+	Kotlin uses functions instead of methods, Let's remember is pretty much the same thing, but methods is a subrutine of a class.
+	<br>
+<pre>
+fun sumTwoIntegers(var1:Int,var2:Int):Int{
+	return var1+var2
+}	
+</pre>
+	<div class="titulo3">
+			Class
+	</div>
+	Kotlin classes are almost identical to Java:
+	<br>
+<pre>
+class MyClass {
+
+	fun grettings(){
+		println("hello world")
+	}
+
+	fun grettings(cad:String){
+		println("hello $cad")
+	}
+}	
+</pre>
+<br>
+Now lets add a constructor to the class:<br>
+<pre>
+class MyClass (name:String){
+
+	init {
+		println("Hello $name")
+	}
+}
+</pre><br>
+Now we just call the class with : <code> MyClass("charlito"); </code>	
+<br>
+<div class="titulo3">
+	Kotlin BEANS/POJO'S (data class)
+</div>
+<br>
+In kotlin we dont have such thing. but something equivalent, it's called Data Object <br>
+Simple Pojo in kotlin:
+<pre>
+data class MyBeanKotlin(val nombre: String, val edad: Int, var equipo: String)
+</pre>
+This class already has its getter/setters methods. 
+
+Thanks for reading  :)<br>
+Happy coding.<br><br>
+	
+</div>
+
+
+

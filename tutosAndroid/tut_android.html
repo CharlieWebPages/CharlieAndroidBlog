@@ -1,0 +1,53 @@
+
+<div class="titulo2">
+	No Repository!
+</div>
+<div class="tutos_contenido">
+	Android is an OS linux based, optimized for mobile devices. <br>
+	The four main components of an android applications are:<br>
+	<ul>
+		<li> Activity : Point of start of most applications, where the user interecats with the app.</li> 
+		<li> Service : Is a process with no UI, that can run in the background, usually are 2 kinds, Service and intent service.</li> 
+		<li> Broadcast Receivers : Consumes msgs that were broadcasted by Intents.</li>
+		<li> Content Provider : This are used to share information throught multiple apps. It's similar to DB.</li> 
+	</ul>
+	
+	<p class="tituloSimple2">Structure of an Android Project:<br/></p>
+	<img src="./assets/img_archivos_android.png" width="480"/>
+	<br /><br/>
+	
+	<p class="tituloSimple2">Framework Android:<br/></p> 
+	<img src="./assets/arquitectura_android.jpg" width="480"/>
+	<br /><br/>
+	
+	<p class="tituloSimple2">Activity Life Cycle : </p><br/>
+	<img src="./assets/android_lifecycle.png" width="480"/>
+	<ul>
+		<li>onCreate():where the inizialization begins, stills there is no view at the time</li>
+		<li>onStart():is called when the activity is visible to the user</li>
+		<li>onResume():at this point the activity can interact with the user, followed by onPause() or onStop()</li>
+		<li>onPause():partially blocked, used to commit unsaved changes, followed by onStop() or OnResume()</li>
+		<li>onStop():called when the activity is no longer visible. followed by onRestart()->onStart()</li>
+		<li>onDestroy():final call before the activity gets destroyed</li>
+	</ul>
+	<br/>
+    <br>
+	
+	<br />
+	<p class="tituloSimple2">Gradle:</p> AndroidStudio utilizar gradle, la cual es un 'Build System', una herramienta para construir, executar y probar 
+	nuestras aplicaciones.  Tambien es usado para manejo de dependencias y generar releases de apps.<br/><br/>
+	<p class="tituloSimple2">Manifest:</p> Es conciderado el principal archivo de cualquier aplicacion android, provee de informacion al SO antes de 
+	ejecutar cualquier modulo de la app.<br/><br/>
+	<p class="tituloSimple2">Android Device Monitor :</p> Herramienta 'stand alone' que provee de una interfaz grafica para debugeo y analisis de 
+	nuestras aplicaciones android. Contiene:DDMS, Tracer for OpenGL ES, Hierarchy Viewer, Systrace, Traceview y Pixel Perfect magnification viewer
+<br/><br/>
+	<p class="tituloSimple2">DDMS :</p> (Dalvik Debug Monitor Server), Es una herramienta de debugueo que se accede mediante ADM.<br/><br/>
+	<p class="tituloSimple2">ADB :</p> (Android Device Bridge) Es un comando que te permite comunicarte con el Emulador o un dispositivo Android 
+	conectado.  Ejemplo, en nuestro SDK directorio ejecutamos:<code>>adb devices; >adb -s &lt;device name&gt; shell //estamos en 
+		la consola android</code>
+	<br/>
+	Happy coding  :)
+	
+	
+</div>
+

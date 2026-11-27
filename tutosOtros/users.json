@@ -1,0 +1,144 @@
+{
+	"users": [
+	  {
+		"name": "John Doe",
+		"address": "123 Main St, New York, NY",
+		"phone": "(123) 456-7890",
+		"age": 29,
+		"details": "Software Engineer at TechCorp"
+	  },
+	  {
+		"name": "Jane Smith",
+		"address": "456 Oak St, Los Angeles, CA",
+		"phone": "(987) 654-3210",
+		"age": 34,
+		"details": "Marketing Specialist at AdvertiseCo"
+	  },
+	  {
+		"name": "Michael Brown",
+		"address": "789 Pine St, Chicago, IL",
+		"phone": "(312) 555-1234",
+		"age": 42,
+		"details": "Financial Analyst at MoneyBank"
+	  },
+	  {
+		"name": "Emily Johnson",
+		"address": "321 Maple St, Houston, TX",
+		"phone": "(713) 987-6543",
+		"age": 27,
+		"details": "Graphic Designer at CreativeStudio"
+	  },
+	  {
+		"name": "David Williams",
+		"address": "654 Elm St, Miami, FL",
+		"phone": "(305) 222-5678",
+		"age": 38,
+		"details": "Project Manager at BuildIt"
+	  },
+	  {
+		"name": "Olivia Martinez",
+		"address": "987 Cedar St, San Francisco, CA",
+		"phone": "(415) 333-7890",
+		"age": 31,
+		"details": "Data Scientist at AI Labs"
+	  },
+	  {
+		"name": "William Anderson",
+		"address": "159 Birch St, Seattle, WA",
+		"phone": "(206) 111-2233",
+		"age": 45,
+		"details": "Senior Developer at CloudSoft"
+	  },
+	  {
+		"name": "Sophia Clark",
+		"address": "753 Walnut St, Austin, TX",
+		"phone": "(512) 444-6677",
+		"age": 29,
+		"details": "UX Designer at InnovateTech"
+	  },
+	  {
+		"name": "James Lewis",
+		"address": "852 Spruce St, Denver, CO",
+		"phone": "(303) 555-9988",
+		"age": 37,
+		"details": "HR Manager at PeopleFirst"
+	  },
+	  {
+		"name": "Charlotte White",
+		"address": "369 Redwood St, Boston, MA",
+		"phone": "(617) 777-9999",
+		"age": 33,
+		"details": "Sales Director at RetailWorld"
+	  },
+	  {
+		"name": "Daniel Harris",
+		"address": "741 Palm St, San Diego, CA",
+		"phone": "(619) 888-7777",
+		"age": 41,
+		"details": "Operations Manager at LogisticsCorp"
+	  },
+	  {
+		"name": "Mia Robinson",
+		"address": "258 Sycamore St, Philadelphia, PA",
+		"phone": "(215) 222-5555",
+		"age": 26,
+		"details": "Social Media Coordinator at TrendyMedia"
+	  },
+	  {
+		"name": "Ethan Hall",
+		"address": "369 Willow St, Atlanta, GA",
+		"phone": "(404) 666-4444",
+		"age": 39,
+		"details": "Software Architect at DevSolutions"
+	  },
+	  {
+		"name": "Ava Young",
+		"address": "753 Chestnut St, Dallas, TX",
+		"phone": "(214) 999-3333",
+		"age": 30,
+		"details": "Copywriter at AdWorld"
+	  },
+	  {
+		"name": "Benjamin Allen",
+		"address": "159 Oakwood St, Las Vegas, NV",
+		"phone": "(702) 777-8888",
+		"age": 43,
+		"details": "Event Planner at GrandEvents"
+	  },
+	  {
+		"name": "Harper King",
+		"address": "951 Magnolia St, Phoenix, AZ",
+		"phone": "(602) 123-4567",
+		"age": 28,
+		"details": "Biomedical Engineer at HealthTech"
+	  },
+	  {
+		"name": "Liam Scott",
+		"address": "852 Aspen St, Portland, OR",
+		"phone": "(503) 333-2222",
+		"age": 36,
+		"details": "Cybersecurity Expert at SafeNet"
+	  },
+	  {
+		"name": "Isabella Nelson",
+		"address": "357 Poplar St, Minneapolis, MN",
+		"phone": "(612) 555-7777",
+		"age": 32,
+		"details": "HR Consultant at HRPros"
+	  },
+	  {
+		"name": "Mason Carter",
+		"address": "468 Cedarwood St, Nashville, TN",
+		"phone": "(615) 222-9999",
+		"age": 40,
+		"details": "Music Producer at SoundWave"
+	  },
+	  {
+		"name": "Emma Wright",
+		"address": "123 Cherry St, Charlotte, NC",
+		"phone": "(704) 888-6666",
+		"age": 27,
+		"details": "Content Creator at DigitalMedia"
+	  }
+	]
+  }

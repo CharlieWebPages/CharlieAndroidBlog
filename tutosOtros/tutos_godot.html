@@ -1,0 +1,85 @@
+
+<div class="titulo2">
+    Godot.. a darle atomos.
+</div>
+<div class="tutos_contenido">
+
+    <div class="titulo3">
+        interface:
+    </div>
+    <ul>
+        <li>escenas: donde estan nuestros objetos</li>
+        <li>recursos: sistema de arhivos, nuestros assest, graficos y sonidos</li>
+        <li>viewport: el mundo, puede ser 2D, 3D, scripts y recursos</li>
+        <li>inspector de nodo: para ver propiedades de cualquier elemento seleccionado</li>
+        <li></li>
+    </ul>
+
+    <b>set frame size:</b> Project > Project Settings > Display > Windows : width -> XXX & height -> XXXX <br>
+    <b>crear un nuevo nodo : </b> apartado de escenas: '+' > nodo > KinematicBody2D (para juegos en 2d) <br>
+    <b>incluir nodo hijo (para colicion) : </b>Con nodo seleccionado: '+' -> sprite <br>
+    <b>set collicion :</b>Con nodo principal seleccionado: '+' -> collisionShape2D <br>
+    <b>Definir area de colicion :</b> en el inspector, con el collisionShape seleccionado, property shape set to: collisionShape2D <br>
+    <b>Mover todos los objetos como uno :</b> en el view port activar 'goup selected node' <br>
+    <b>ejecutar escena / project : arriva del inspector hay boton de play project y tambien de play scene</b> <br><br>
+
+    
+    
+    
+    <b>agregar codigo:</b> seleccionando el nodo principal, en ecenas, dar click en 'scroll icon' y salvar script<br>
+    <b></b>
+
+    <span class="label label-info"> Codigo GoDot </span>
+    <pre>
+extends KinematicBody2D
+
+const RIGHT : int =1
+const LEFT : int = -1
+
+export var speed : int = 4  #de esta forma, se agrega esta variable al inspector dentro del editor.
+
+#esto es para que se ejecute solo una vez..
+#func _input(event):
+#	if event.is_action_pressed("mover_derecha"):
+#		position.x = position.x + speed
+#
+#	if event.is_action_pressed("mover_izquierda"):
+#		position.x = position.x - speed
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _physics_process(delta):
+if Input.is_action_pressed("mover_derecha"):
+    if position.x < 243:
+        position.x+=speed
+    
+if Input.is_action_pressed("mover_izquierda"):	
+    if position.x > 57 :
+        position.x -= speed
+#		print(position)
+    
+pass
+    </pre>
+    <br>
+    <b>ligando teclas de entrada:</b> Project> Project settings > Input Map
+
+
+
+
+    <br>
+
+    <div class="titulo3">
+        Escenas Sprites, input y movimientos:
+    </div>
+
+
+</div>
+</div>
+
+
+

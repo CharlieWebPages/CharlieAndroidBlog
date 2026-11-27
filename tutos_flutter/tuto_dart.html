@@ -1,0 +1,157 @@
+
+<div class="titulo2">
+    Dart 101
+</div>
+<div class="tutos_contenido">
+Ok.. como buenos aspirantes a programadores sr. tenemos que empezar por el clasico hola mundo.... asi que, empezemos<br>
+<br>
+<span class="label label-info"> Hola Mundo </span><br>
+<pre>
+void main() {
+    print('Hello, World!  I am a dart developer!!  ');
+  }
+</pre>	
+<br><br><br>
+
+<span class="label label-info"> Variables </span><br>
+<pre>
+//Dart me ha sorprendido en esto.. declaremos un par de variables de diferentes formas
+
+void main() {
+init();
+
+}
+
+void init(){
+
+/*
+//Test 1
+int myNonInitializedInt;
+print(myNonInitializedInt);  //Compiled error en current Version, in previous it was Null
+
+
+//Test2
+int myNum = 13;   
+print(myNum);                //Output 13
+*/
+
+//Test3
+String myName = 'lord';
+print(myName);
+
+String lastName = " charlito";
+print('my last name is :  $lastName');
+
+
+String fullName = myName + lastName;
+print ('my full name is : $fullName');
+}
+</pre>	
+<br><br>
+
+
+<span class="label label-info"> Funciones Simples </span><br>
+<pre>
+//Nota, en Dart las funciones tambien son objetos y pueden utilizarse como parametro, pero lo veremos despues.
+
+//Funcion simple tipo java.
+int timesTwo(int x) {   //Dart infiere el tipo, tambien es valido : int timesTwo(x)
+    return x * 2;
+  }
+  
+  // Dart cree que reducir codigo asi es mas eficiente
+  //  => es lo mismo que  { return x; }.      
+  int timesFour(int x) => timesTwo(timesTwo(x));
+  
+  void main() {
+    print('4 times two is ${timesTwo(4)}');
+    print('4 times four is ${timesFour(4)}');
+  }
+</pre>	
+<br><br>
+
+
+<span class="label label-info"> Control de flujo </span><br>
+<pre>
+bool isEven(int x) {
+    // An if-else statement.
+    if (x % 2 == 0) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  
+  List<int> getEvenNumbers(Iterable<int> numbers) {
+    var evenNumbers = <int>[];
+  
+    // A for-in loop.
+    for (var i in numbers) {
+      // A single line if statement.
+      if (isEven(i)) {
+        evenNumbers.add(i);
+      }
+    }
+  
+    return evenNumbers;
+  }
+  
+  void main() {
+    var numbers = List.generate(10, (i) => i);
+    print(getEvenNumbers(numbers));
+  }
+</pre>	
+<br><br>
+
+
+<span class="label label-info"> Clases </span><br>
+<pre>
+// Abstract classes can't be instantiated.
+abstract class Item {
+  void use();
+}
+
+// Classes can implement other classes.
+class Chest<T> implements Item {
+  final List<T> contents;
+
+  // Constructors can assign arguments to instance variables using `this`.
+  Chest(this.contents);
+
+  @override
+  void use() => print('$this has ${contents.length} items.');
+}
+
+class Sword implements Item {
+  int get damage => 5;
+
+  @override
+  void use() => print('$this dealt $damage damage.');
+}
+
+// Classes can extend other classes.
+class DiamondSword extends Sword {
+  @override
+  final int damage = 50;
+}
+
+void main() {
+  // The 'new' keyword is optional.
+  var chest = Chest<Item>([
+    DiamondSword(),
+    Sword(),
+  ]);
+
+  chest.use();
+
+  for (final item in chest.contents) {
+    item.use();
+  }
+}
+
+</pre>	
+<br><br>
+
+<span class="label label-info"> arreglos </span><br>
+<pre>
+</pre>

@@ -1,0 +1,161 @@
+
+<div class="titulo2">
+    TypeScript 101   (Work in progress... )
+</div>
+<div class="tutos_contenido">
+<br> es una libreria muy popular, mantenida por Microsoft, cuya funcion es permitir agregar un type system en javascript code.<br>
+Usualmente es conocida como un superset o extencion de Js. No puede ser ejecutada en el navegador, debe ser transcrita primero.<br>
+TypeScript usa type system para permitir al editor cachar errores y proveer capacidades comunes de desarrollo.
+<br>
+Recordemos que Js solo tiene tipos de datos: string, number, boolean y object.  Tambien permite cambiar su tipo indeterminadamente.
+<br>
+<b>TypeScript types:</b> typescript usa anotaciones, para abilitarla declaracion de diferentes tipos de variables. 
+y no permite el cambio de tipo una vez declarado.
+<br> ejemplo:   let today:Date;   today= new Date();  today.addMonths(2)  //esto abre una serie de propiedades similar a java o c#
+<br> si declaramos una variable sin asignarle tipo, se inferira tipo <b>any</b>
+
+<br>
+<span class="label label-info"> ejemplo clasico de Rest in Ts</span><br>
+<pre>
+fetch("https://swapi.dev/api/people/1")
+.then((response) => response.json())
+.then((data: unknown) => {
+    console.log("firstName", data.firstName);
+});	
+</pre><br>
+Otros tipos: void, unknown, never, array[] y customs (Objects)
+<br>
+ejemplo:  let table = { name: "Table", unitPrice: 450}  // forma simple de una clase en java.
+<br>
+POO in TypeScript:  class Product{name?:string; unitPrice?;number}
+
+interface ejemplo :  interface Product {name:string; precio:number} y esto puede implementarse como : 
+myClasss exteds Product { discount: number;}
+<br> k loco no??
+<br>
+Ahora veamos <b>JSX</b><br>
+significa JavaScript XML. Es una JavaScript Syntax extension y necesita ser transcrita a Js antes de interpretarse, y para eso se utiliza una 
+herramienta llamada Babel. Esta convierte codigo en elementos React... por ejemplo:<br>
+<pre>
+    &lt;span&gt;Oh no!&lt;/span&gt;   lo cambiaria como : React.createElement("span", null, "Oh no!");
+</pre><br>
+
+
+
+<span class="label label-info"> Otro ejemplo JSX</span><br>
+<pre>
+&lt;div className="App"&gt;
+&lt;Alert type="information" heading="Success"&gt;
+    Everything is really good!
+    &lt;/Alert&gt;
+&lt;/div&gt;
+
+//esto es transcrito a : 
+React.createElement("div", {
+    className: "App"
+  }, React.createElement("span", null, "Oh no!"));	
+</pre><br>
+
+Ahora tambien podemos incluir Js dentro de JSX:<br>
+<span class="label label-info"> JSX con Js embebido</span><br>
+<pre>
+const title = "Oh no!";
+&lt;div className="title"&gt;
+    &lt;span>{title}&lt;/span&gt;
+&lt;/div&gt;
+
+//compilado a :
+const title = "Oh no!";
+React.createElement("div", {
+className: "title"
+}, React.createElement("span", null, title));
+
+</pre> <br>
+Cualquier codigo Js puede ser incluido dentro de JSX. <br> En resumen, JSX puede ser pensado como una mezcla de HTML y Js, para especificar un componente de react
+<br><br><br>
+<span class="label label-info"> Otro ejemplo JSX</span><br>
+<pre>
+    function App() {
+        return (
+            &lt;div className="App"&gt;
+            &lt;Alert type="information" heading="Success"&gt;
+              Everything is really good!
+              &lt;/Alert&gt;
+            &lt;/div&gt;
+        );
+      }
+</pre><br>
+
+Ahora 
+
+
+
+    <li>Instalar Node.js  -> ya hay un modulo que explica esto.</li>
+    <li>sudo npm install create-react-app -g</li>
+    <li>Commandos basicos : </li>
+    <li>npm start -> Starts the development server.</li>
+    <li>npm run build  -> Bundles the app into static files for production.</li>
+    <li>npm test -> Starts the test runner. </li>
+    <li>npm run eject</li>
+</ul>
+<br><br>
+
+Borremos todos los contenidos del folder src y re-creemos index.js y App.js en blanco. <br>
+<span class="label label-info"> index.js (Debe ser nombrado exactamente asi)</span><br>
+<pre>
+
+import React from "react";       //todos los js de react llevan este import
+import ReactDOM from 'react-dom'; //para acceder al doom
+import App from "./App"           //este es el nombre del componente a instanciar del archivo App.js
+
+ReactDOM.render(
+    &lt;App /&gt;,
+    document.getElementById('root')
+)
+
+</pre><br><br>
+Ahora veamos el componente inicial App.js <br>
+<span class="label label-info"> App.js</span><br>
+<pre>
+import React from "react";
+
+
+class App extends React.Component{
+render(){
+    return (
+        &lt;div&gt; 
+            here is my first component in react 
+        &lt;/div&gt;
+    )
+}
+}
+
+export default App		 //para que la puedas importar en index.js
+
+// podemos agregarle estados a esta clase despues
+</pre><br>
+Aun que es la manera clasica de definir components, tambien se puede con 'const App'<br><br>
+<span class="label label-info"> App.js</span><br>
+<pre>
+
+import React from "react";
+
+const App = () ==> {
+return (
+    &lt;div&gt; 
+    here is my first component in react 
+    &lt;/div&gt;
+)
+
+}
+
+//no puede usar states
+</pre>
+
+
+
+
+</div>
+
+
+
