@@ -22,10 +22,16 @@ background: #6BC0FF;
 	font-size: 110%;
 	color: #06253D;
 }
+
 a:hover, a:visited, a:link, a:active
 {
     text-decoration: none;
 }
+
+#myNavbar{
+  background-color: rgb(0, 0, 0);
+}
+
 
 div .titulo2 {
     border: 1px solid #CECECE;
